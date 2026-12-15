@@ -1288,3 +1288,15 @@ html[data-theme='light'] {
 
 /* no section-number labels above headings */
 .section-title::before { display: none; }
+
+/* ---------- Contact form consent and the privacy notice ---------- */
+.field-check { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.75rem; row-gap: 0.35rem; align-items: start; }
+.field-check input { width: 1.1rem; height: 1.1rem; margin: 0.2rem 0 0; accent-color: rgb(var(--fg-rgb)); cursor: pointer; }
+.field-check input:focus-visible { outline: 2px solid rgb(var(--fg-rgb)); outline-offset: 2px; }
+.field-check label { font-size: 0.85rem; line-height: 1.55; color: var(--text-2); }
+.field-check a, .privacy a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.field-check .field-error { grid-column: 2; }
+.privacy { max-width: 44rem; padding-bottom: 4rem; }
+.privacy p { color: var(--text-2); line-height: 1.7; }
+.privacy h2 { margin-top: 2.5rem; }
+.privacy-date { font-family: var(--mono); font-size: 12px; }
