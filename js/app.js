@@ -548,7 +548,7 @@
     if (e.key === 'Escape') { e.preventDefault(); closeWorkbench(); return; }
     if (e.key !== 'Tab') return;
     // keep focus inside the dialog
-    var f = $$('a[href], button:not([disabled]), summary, [tabindex="0"]', wbPanel)
+    var f = $$('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), iframe, summary, [tabindex="0"]', wbPanel)
       .filter(function (el) { return el.tabIndex >= 0 && el.getClientRects().length; });
     if (!f.length) return;
     var idx = f.indexOf(document.activeElement);
