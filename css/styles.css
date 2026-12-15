@@ -1940,8 +1940,9 @@ html[data-theme='light'] {
 .site-header::before { display: none; }
 .dock { border: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .filterbar { background: rgb(var(--bg-rgb)); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-.brand-mark { width: 1.9rem; height: 1.9rem; fill: none; stroke: var(--text); stroke-width: 1.6; stroke-linecap: square; }
-.brand-mark path:last-child { stroke: var(--mech); }
+.brand-mark { width: 1.9rem; height: 1.9rem; fill: none; stroke-width: 3; stroke-linecap: square; stroke-linejoin: miter; }
+.brand-mark .bm-i { stroke: var(--text); } .brand-mark .bm-a { fill: var(--text); stroke: none; }
+.brand-mark .bm-x { stroke: var(--terracotta, #c85a32); stroke-dasharray: 4 3.5; stroke-linecap: butt; } .brand-mark .bm-y { stroke: var(--sage, #4a7c59); }
 
 /* ---------- hero ---------- */
 .hp { position: relative; overflow: hidden; min-height: calc(100svh - var(--header-h)); border-bottom: 1px solid var(--hairline); }

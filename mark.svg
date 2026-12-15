@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter">
+  <style>
+    .i { stroke: #141413; } .x { stroke: #C85A32; } .y { stroke: #4A7C59; } .a { fill: #141413; stroke: none; }
+    @media (prefers-color-scheme: dark) { .i { stroke: #F5F4F0; } .a { fill: #F5F4F0; } }
+  </style>
+  <!-- left half of the M: a stem and the arm falling to the origin (24,28) -->
+  <path class="i" d="M6 40V10l18 18"/>
+  <!-- F: the resultant, rising from the origin at 45 degrees to the arrow tip (42,10) -->
+  <path class="i" d="M24 28l12.3-12.3"/>
+  <path class="a" d="M42 10l-3.2 8.1-4.9-4.9z"/>
+  <!-- Fx: the component along the ground, dashed -->
+  <path class="x" d="M24 28h18" stroke-dasharray="4 3.5" stroke-linecap="butt"/>
+  <!-- Fy: the component that is also the right stem; the stem continues below -->
+  <path class="y" d="M42 28V10"/>
+  <path class="i" d="M42 40V28"/>
+</svg>
