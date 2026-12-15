@@ -201,7 +201,6 @@
   $('#pl-all').href = CFG.playlistsUrl;
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
-  function searching() { return state.q.trim() !== ''; }
   function matches(text) {
     var q = state.q.trim().toLowerCase();
     return !q || text.toLowerCase().indexOf(q) >= 0;
@@ -224,9 +223,6 @@
   function findTopic(key) { return topicsForGrade(key.split('/')[0]).filter(function (t) { return topicKey(t) === key; })[0]; }
   function playlistsFor(t) { return PLAYLISTS.filter(function (p) { return p.grade === t.grade && p.subject === t.subject; }); }
   function resCount(t, kind) { return t.items.filter(function (d) { return d.resources.indexOf(kind) >= 0; }).length; }
-  function topicText(t) {
-    return [t.topic, SUBJECT_LABEL[t.subject]].concat(t.items.map(function (d) { return d.title + ' ' + d.summary; })).join(' ');
-  }
 
   /* Progress: completed learning outcomes live in localStorage, so they stay on this device only. */
   var PROGRESS_KEY = 'mathrix-lo-v1';
@@ -295,26 +291,6 @@
     if (t.topic === 'Functions') return fxTangent(FX.abs);
     if (t.topic === 'Algebra') return fxSine();
     return fxTangent(FX.curve);
-  }
-  function setLive(card, on) {
-    if (!card) return;
-    card.classList.toggle('is-live', on && !reduceMotion);
-    $$('svg.fx-svg', card).forEach(function (s) {
-      if (!s.pauseAnimations) return;
-      if (on && !reduceMotion) s.unpauseAnimations(); else s.pauseAnimations();
-    });
-  }
-
-  /* Rows of a 6-column grid: a wide card (4) beside a narrow one (2), then three equal, and so on. */
-  function spans(n) {
-    var rows = [[4, 2], [2, 2, 2], [2, 4], [3, 3]], out = [], r = 0;
-    while (out.length < n) {
-      var row = rows[r % rows.length], left = n - out.length;
-      if (left < row.length) row = left === 1 ? [6] : [3, 3];
-      out = out.concat(row.slice(0, left));
-      r++;
-    }
-    return out;
   }
 
   function doneButton(key) {
@@ -438,60 +414,6 @@
       searchEl.focus();
     }
   });
-
-  /* Hover or focus wakes a card's graphic; the pointer also drives a soft spotlight. */
-  var liveCard = null;
-  // diagrams run while their card is on screen; without IntersectionObserver they run on hover or focus
-  var cardObserver = !reduceMotion && 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) { setLive(e.target, e.isIntersecting); });
-  }, { threshold: 0.2 }) : null;
-  function wake(c) { if (cardObserver || c === liveCard) return; setLive(liveCard, false); liveCard = c; setLive(c, true); }
-  bentoEl.addEventListener('pointerover', function (e) { if (e.pointerType !== 'touch') wake(e.target.closest('.bento-card')); });
-  bentoEl.addEventListener('pointerleave', function () { wake(null); });
-  bentoEl.addEventListener('focusin', function (e) { wake(e.target.closest('.bento-card')); });
-  bentoEl.addEventListener('focusout', function (e) { if (!bentoEl.contains(e.relatedTarget)) wake(null); });
-  /* The cursor steers each schematic: the tangent point and the ball slide along their curve,
-     the wave shifts phase and the solid turns. Leaving the card hands it back to the animation. */
-  var steerCard = null;
-  function steer(fx, u, v) {
-    var kind = fx.getAttribute('data-fx');
-    if (kind === 'cube') { $('.cube', fx).style.transform = 'rotateX(' + (-8 - v * 40).toFixed(1) + 'deg) rotateY(' + (u * 220 - 80).toFixed(1) + 'deg)'; return; }
-    if (kind === 'sine') { $('.fx-wave', fx).setAttribute('transform', 'translate(' + (-u * 40).toFixed(1) + ' 0)'); return; }
-    var path = $('.fx-path', fx), mover = $('.fx-steer', fx);
-    if (!path || !mover || !path.getTotalLength) return;
-    var len = path.getTotalLength(), l = len * (0.06 + 0.88 * u);
-    var p = path.getPointAtLength(l), q = path.getPointAtLength(Math.min(len, l + 1));
-    var ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
-    mover.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')');
-  }
-  function unsteer() {
-    if (!steerCard) return;
-    steerCard.classList.remove('is-steer');
-    var cube = $('.cube', steerCard);
-    if (cube) cube.style.transform = '';
-    setLive(steerCard, steerCard.classList.contains('is-live'));   // resume only if it was running
-    steerCard = null;
-  }
-  bentoEl.addEventListener('pointermove', function (e) {
-    var c = e.target.closest('.bento-card');
-    if (e.pointerType === 'touch') return;
-    if (c !== steerCard) unsteer();
-    if (!c) return;
-    var r = c.getBoundingClientRect();
-    c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-    c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    var fx = $('[data-fx]', c), media = $('.bento-media', c);
-    if (!fx || !media) return;
-    var m = media.getBoundingClientRect();
-    if (steerCard !== c) {
-      steerCard = c;
-      c.classList.add('is-steer');
-      $$('svg.fx-svg', c).forEach(function (s) { if (s.pauseAnimations) s.pauseAnimations(); });
-    }
-    steer(fx, clamp01((e.clientX - m.left) / m.width), clamp01((e.clientY - m.top) / m.height));
-  });
-  bentoEl.addEventListener('pointerleave', unsteer);
-  function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
 
   /* ---------- Study Workbench (slide-over) ---------- */
   var wb = $('#workbench');
