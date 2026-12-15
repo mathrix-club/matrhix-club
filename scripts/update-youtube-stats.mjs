@@ -8,8 +8,10 @@ const CHANNEL = process.env.YT_CHANNEL_ID || 'UCRvzYUcd-Fm7SScCaC7UHNg';
 const OUT = new URL('../data/youtube-stats.json', import.meta.url);
 
 if (!KEY) {
-  console.log('YT_API_KEY is not set: leaving data/youtube-stats.json as it is.');
-  process.exit(0);
+  // In the scheduled run a missing secret must show as a red run, not a green one that changes nothing.
+  const inCI = !!process.env.GITHUB_ACTIONS;
+  console.error('YT_API_KEY is not set: data/youtube-stats.json was NOT updated.' + (inCI ? ' Add the repository secret YT_API_KEY.' : ''));
+  process.exit(inCI ? 1 : 0);
 }
 
 const url = 'https://www.googleapis.com/youtube/v3/channels?part=statistics&id=' + encodeURIComponent(CHANNEL) + '&key=' + encodeURIComponent(KEY);

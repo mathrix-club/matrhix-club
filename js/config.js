@@ -60,7 +60,7 @@ window.MATHRIX_CONFIG = {
   youtube: {
     subscribeUrl: 'https://youtube.com/@themathrix',
     channelId: 'UCRvzYUcd-Fm7SScCaC7UHNg',
-    snapshot: { subscribers: 263, views: 10629, asOf: '2026-11-05' }
+    snapshot: { subscribers: 319, views: 17228, asOf: '2026-12-15' }
   },
 
   socials: [
