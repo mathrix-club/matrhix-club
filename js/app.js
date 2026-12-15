@@ -94,12 +94,13 @@
   });
 
   /* ---------- router ---------- */
-  var VIEWS = ['home', 'study', 'team', 'contact'];
+  var VIEWS = ['home', 'study', 'team', 'contact', 'privacy'];
   var TITLES = {
     home: BRAND + ' | Math & Mechanics Club',
     study: 'Study Hub | ' + BRAND,
     team: 'Team and leadership | ' + BRAND,
-    contact: 'Contact and socials | ' + BRAND
+    contact: 'Contact and socials | ' + BRAND,
+    privacy: 'Privacy | ' + BRAND
   };
   var firstRoute = true;
 
@@ -119,7 +120,7 @@
     });
     document.title = TITLES[r.view];
     var sb = document.getElementById('sb-page');
-    if (sb) sb.textContent = { home: 'HOME', study: 'STUDY HUB', team: 'TEAM', contact: 'CONTACT' }[r.view];
+    if (sb) sb.textContent = { home: 'HOME', study: 'STUDY HUB', team: 'TEAM', contact: 'CONTACT', privacy: 'PRIVACY' }[r.view];
     closeMenu();
     moveDock();
     closeWorkbench(false);
@@ -794,8 +795,18 @@
     message: function (v) {
       var n = v.trim().length;
       return n >= 10 ? '' : (n === 0 ? 'Write a short message.' : 'Add a little more detail (at least 10 characters).');
-    }
+    },
+    consent: function () { return form.elements.consent.checked ? '' : 'Tick the box to confirm before you send.'; }
   };
+  var FIELDS = ['name', 'grade', 'email', 'topic', 'message']; // what goes into the message
+
+  // The consent line says where the message really goes, for whichever delivery config.js picks.
+  var consentText = $('#consent-text');
+  if (consentText && CFG.form.endpoint) {
+    consentText.textContent = 'I agree that pressing Send passes my name, grade, email and message to the club, which uses my email only to reply.';
+  } else if (consentText && CFG.form.method === 'email') {
+    consentText.textContent = 'I understand that pressing Send opens my email app with my name, grade, email and message written out for the club, and that it is only sent when I send it there.';
+  }
 
   function setError(field, msg) {
     var input = form.elements[field];
@@ -815,8 +826,9 @@
 
   Object.keys(RULES).forEach(function (field) {
     var el = form.elements[field];
-    el.addEventListener('blur', function () { if (el.value || el.hasAttribute('aria-invalid')) validateField(field); });
+    el.addEventListener('blur', function () { if ((el.type !== 'checkbox' && el.value) || el.hasAttribute('aria-invalid')) validateField(field); });
     el.addEventListener('input', function () { if (el.hasAttribute('aria-invalid')) validateField(field); });
+    el.addEventListener('change', function () { if (el.hasAttribute('aria-invalid')) validateField(field); });
   });
 
   function showStatus(kind, text) {
@@ -835,7 +847,7 @@
     if (firstBad) { firstBad.focus(); showStatus('error', 'Fix the highlighted fields and send again.'); return; }
 
     var payload = {};
-    Object.keys(RULES).forEach(function (f) { payload[f] = form.elements[f].value.trim(); });
+    FIELDS.forEach(function (f) { payload[f] = form.elements[f].value.trim(); });
 
     if (CFG.form.endpoint) {
       submitBtn.disabled = true;
