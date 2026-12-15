@@ -234,7 +234,17 @@
 
   // Each folder is one learning outcome, numbered LO1, LO2... in study-data.js order within its grade.
   function losForGrade(grade) { return DATA.filter(function (d) { return d.grade === grade; }); }
-  function loKey(d) { return 'G' + d.grade + '/' + d.title; }
+  function loKey(d) { return d.id; }
+  // one-time move from the old title-based keys ('G10/Motion graphs') to the stable ids
+  (function migrateProgress() {
+    var moved = false;
+    DATA.forEach(function (d) {
+      var old = 'G' + d.grade + '/' + d.title;
+      if (done[old]) { done[d.id] = done[old]; moved = true; }
+      if (old in done) { delete done[old]; moved = true; }
+    });
+    if (moved) saveDone();
+  })();
 
   function renderProgress() {
     var all = losForGrade(state.grade);
