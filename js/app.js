@@ -418,6 +418,9 @@
   /* ---------- Study Workbench (slide-over) ---------- */
   var wb = $('#workbench');
   var wbPanel = $('.wb-panel', wb);
+  // everything behind the open workbench, made inert so focus and clicks stay in the dialog
+  var wbBehind = ['#site-header', '#main', '.site-footer'].map(function (s) { return $(s); });
+  function setBehindInert(on) { wbBehind.forEach(function (el) { if (el) el.inert = on; }); }
   var wbTabsEl = $('#wb-tabs');
   var wbTabs = $$('.wb-tab', wb);
   var wbTabpanel = $('#wb-tabpanel');
@@ -504,6 +507,7 @@
     var wasOpen = wbOpen();
     wb.hidden = false;
     document.documentElement.classList.add('wb-lock');
+    setBehindInert(true);
     if (!wasOpen) {
       void wb.offsetWidth; // start the slide from off-screen
       wb.classList.add('is-open');
@@ -515,6 +519,7 @@
     if (wb.hidden) return;
     wb.classList.remove('is-open');
     document.documentElement.classList.remove('wb-lock');
+    setBehindInert(false);
     wbTimer = setTimeout(function () { wb.hidden = true; }, reduceMotion ? 0 : 360);
     if (/[?&]topic=/.test(location.hash)) {
       // drop the topic from the address so a reload does not reopen it
