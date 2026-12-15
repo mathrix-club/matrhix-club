@@ -1143,7 +1143,7 @@ html[data-theme] .interactive-hover-btn:focus-visible { background: var(--text);
   --text-2: #36342f;
   --text-3: #57534b;
   --math: #3f6b4e;                /* sage, darkened for small text */
-  --mech: #a94a26;                /* terracotta, darkened for small text */
+  --mech: #a24724;                /* terracotta, darkened for small text */
   --ok: #3f6b4e;
   --terracotta: #c85a32;
   --sage: #4a7c59;
