@@ -138,6 +138,8 @@
       if (h) h.focus({ preventScroll: true });
     }
     firstRoute = false;
+    // the new view has laid out (offsetWidth above forced it); listeners can measure now
+    document.dispatchEvent(new CustomEvent('mathrix:route', { detail: r.view }));
   }
 
   /* "About the club" scrolls to the section without touching the route hash. */

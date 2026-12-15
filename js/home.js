@@ -130,6 +130,6 @@
     hacc.addEventListener('focusin', function (e) { openSlice(e.target.closest('.hacc-slice')); });
   }
 
-  // views start hidden; recompute trigger positions after each route change
-  if (ST) window.addEventListener('hashchange', function () { setTimeout(function () { ST.refresh(); draw(); }, 60); });
+  // views start hidden; recompute trigger positions once each new view has laid out
+  if (ST) document.addEventListener('mathrix:route', function () { ST.refresh(); draw(); });
 })();
