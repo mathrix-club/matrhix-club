@@ -23,9 +23,9 @@
   <link rel="icon" type="image/svg+xml" href="mark.svg">
 
   <link rel="preload" href="fonts/CabinetGrotesk-Extrabold.otf" as="font" type="font/otf" crossorigin>
-  <link rel="stylesheet" href="fonts/fonts.css?v=44">
+  <link rel="stylesheet" href="fonts/fonts.css?v=45">
 
-  <link rel="stylesheet" href="css/styles.css?v=44">
+  <link rel="stylesheet" href="css/styles.css?v=45">
 </head>
 <body class="font-body antialiased">
 
@@ -144,6 +144,24 @@
       </div></div>
 
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <!-- Orbit: four formulas on a ring that turns as you scroll. Heading is a placeholder for the club to reword. -->
+        <section class="section-block orb" aria-labelledby="orb-title">
+          <p class="orb-kicker">Math &amp; Mechanics collective</p>
+          <h2 id="orb-title" class="section-title font-display">Four formulas to start with</h2>
+          <div class="orb-stage">
+            <ul class="orb-ring" id="orb-ring">
+              <li class="orb-card" style="--i:0"><p class="orb-tag">01 &middot; Mechanics</p><h3 class="font-display">Projectile &amp; Trajectory</h3><p class="orb-f">R = (v<sub>0</sub><sup>2</sup> sin 2&theta;) / g</p></li>
+              <li class="orb-card" style="--i:1"><p class="orb-tag">02 &middot; Equilibrium</p><h3 class="font-display">Statics &amp; Force Vectors</h3><p class="orb-f">&Sigma;F = 0 &middot; &Sigma;&tau; = 0</p></li>
+              <li class="orb-card" style="--i:2"><p class="orb-tag orb-tag--math">03 &middot; Calculus</p><h3 class="font-display">Rates &amp; Accumulation</h3><p class="orb-f">v(t) = dx/dt</p></li>
+              <li class="orb-card" style="--i:3"><p class="orb-tag">04 &middot; Dynamics</p><h3 class="font-display">Harmonic &amp; Circular Motion</h3><p class="orb-f">a<sub>n</sub> = v<sup>2</sup> / r = &omega;<sup>2</sup>r</p></li>
+            </ul>
+          </div>
+          <div class="orb-cta">
+            <a href="#/study" class="interactive-hover-btn">Explore Modules</a>
+            <a href="#/study?subject=mechanics" class="interactive-hover-btn">Open Mechanics Lab</a>
+          </div>
+        </section>
 
         <!-- Why MATHRIX: every line restates what the site already says -->
         <section class="section-block mf" aria-labelledby="mf-title">
@@ -487,10 +505,10 @@
 
   <script src="vendor/gsap-3.12.5.min.js"></script>
   <script src="vendor/ScrollTrigger-3.12.5.min.js"></script>
-  <script src="js/config.js?v=44"></script>
-  <script src="js/study-data.js?v=44"></script>
-  <script src="js/app.js?v=44"></script>
-  <script src="js/sandbox.js?v=44"></script>
-  <script src="js/home.js?v=44"></script>
+  <script src="js/config.js?v=45"></script>
+  <script src="js/study-data.js?v=45"></script>
+  <script src="js/app.js?v=45"></script>
+  <script src="js/sandbox.js?v=45"></script>
+  <script src="js/home.js?v=45"></script>
 </body>
 </html>

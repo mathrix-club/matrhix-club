@@ -227,6 +227,32 @@
     hacc.addEventListener('focusin', function (e) { openSlice(e.target.closest('.hacc-slice')); });
   }
 
+  // Orbit: the ring turns with scroll through its section, and a mouse tilts it a little
+  var ring = document.getElementById('orb-ring');
+  if (ring && !reduceMotion) {
+    var stage = ring.parentNode, live = false, raf = 0;
+    var cur = { ry: -25, rx: 0 }, tgt = { ry: -25, rx: 0, px: 0 };
+    var tick = function () {
+      raf = 0;
+      var r = stage.getBoundingClientRect(), vh = window.innerHeight;
+      tgt.ry = -25 - Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height))) * 270 + tgt.px;
+      cur.ry += (tgt.ry - cur.ry) * 0.12; cur.rx += (tgt.rx - cur.rx) * 0.12;
+      ring.style.transform = 'rotateX(' + cur.rx.toFixed(2) + 'deg) rotateY(' + cur.ry.toFixed(2) + 'deg)';
+      if (live && (Math.abs(tgt.ry - cur.ry) > 0.05 || Math.abs(tgt.rx - cur.rx) > 0.05)) raf = requestAnimationFrame(tick);
+    };
+    var kick = function () { if (live && !raf) raf = requestAnimationFrame(tick); };
+    new IntersectionObserver(function (e) { live = e[0].isIntersecting; kick(); }).observe(stage);
+    window.addEventListener('scroll', kick, { passive: true });
+    stage.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var b = stage.getBoundingClientRect();
+      tgt.px = ((e.clientX - b.left) / b.width - 0.5) * 16;
+      tgt.rx = (0.5 - (e.clientY - b.top) / b.height) * 10;
+      kick();
+    });
+    stage.addEventListener('pointerleave', function () { tgt.px = 0; tgt.rx = 0; kick(); });
+  }
+
   // views start hidden; recompute trigger positions once each new view has laid out
   if (ST) document.addEventListener('mathrix:route', function () { ST.refresh(); draw(); });
 })();
