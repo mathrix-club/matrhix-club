@@ -15,6 +15,7 @@ for (const page of pages) for (const [, attr, url] of read(page).matchAll(/\b(sr
     try { execFileSync(process.execPath, ['--check', path.join(root, file)], { stdio: 'pipe' }); } catch (e) { fail.push(`${file}: ${e.stderr}`); }
   }
 }
+try { execFileSync(process.execPath, ['--check', path.join(root, 'sw.js')], { stdio: 'pipe' }); } catch (e) { fail.push(`sw.js: ${e.stderr}`); }
 check(versions.size === 1, `index.html: the ?v= numbers differ (${[...versions].join(', ')})`);
 
 // 2. no emoji, no example.com, no API keys in any text file we ship or run

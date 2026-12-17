@@ -871,4 +871,11 @@
 
   window.addEventListener('hashchange', route);
   route();
+
+  // keep a copy of the site for offline use (sw.js)
+  if ('serviceWorker' in navigator && window.isSecureContext) {
+    navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; }).then(function (reg) {
+      reg.active.postMessage({ cache: performance.getEntriesByType('resource').map(function (r) { return r.name; }) });
+    }).catch(function () {});
+  }
 })();
