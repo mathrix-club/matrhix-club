@@ -22,9 +22,9 @@
   </script>
   <link rel="icon" type="image/svg+xml" href="mark.svg">
 
-  <link rel="stylesheet" href="fonts/fonts.css?v=37">
+  <link rel="stylesheet" href="fonts/fonts.css?v=38">
 
-  <link rel="stylesheet" href="css/styles.css?v=37">
+  <link rel="stylesheet" href="css/styles.css?v=38">
 </head>
 <body class="font-body antialiased">
 
@@ -112,16 +112,28 @@
     <!-- ============ HOME ============ -->
     <section data-view="home" aria-labelledby="home-title">
       <div id="hero" class="hp">
-        <canvas id="hp-canvas" class="hp-canvas" aria-hidden="true"></canvas>
         <div class="hp-inner mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p class="hp-kicker"><span data-brand>MATHRIX</span> / <span data-tagline>Pro Learning Experience</span></p>
           <h1 id="home-title" class="hp-title font-display" tabindex="-1">Break every force into parts <span class="hp-inline" aria-hidden="true"><svg viewBox="0 0 64 28"><path d="M6 22 50 6"/><path d="M42 5.5 50 6l-5 6.5"/><path d="M6 22h44M50 22V6" stroke-dasharray="3 3"/></svg></span> you can solve.</h1>
+          <div class="hp-copy">
           <p class="hp-body">Concept notes, worked examples and practice worksheets for algebra, geometry, calculus basics, kinematics, statics and dynamics. Every topic has a folder you can open in one tap.</p>
           <div class="hp-actions">
             <a href="#/study" class="interactive-hover-btn interactive-hover-btn--solid">Open the Study Hub</a>
             <a href="#" class="interactive-hover-btn interactive-hover-btn--ghost" data-join target="_blank" rel="noopener noreferrer">Join the club<span class="sr-only"> (opens a form in a new tab)</span></a>
             <a href="#about" class="hero-link" id="about-link">About the club</a>
           </div>
+          </div>
+          <figure class="hp-figure">
+            <canvas id="hp-canvas" class="hp-canvas" aria-hidden="true"></canvas>
+            <figcaption>
+              <ol class="hp-specs">
+                <li><b>1</b> F, the weight of the block</li>
+                <li><b>2</b> Fx = F sin&theta;, the part along the slope</li>
+                <li><b>3</b> Fy = F cos&theta;, the part across the slope</li>
+                <li><b>4</b> &theta;, the ramp angle, which rises as you scroll</li>
+              </ol>
+            </figcaption>
+          </figure>
         </div>
       </div>
 
@@ -463,10 +475,10 @@
 
   <script src="vendor/gsap-3.12.5.min.js"></script>
   <script src="vendor/ScrollTrigger-3.12.5.min.js"></script>
-  <script src="js/config.js?v=37"></script>
-  <script src="js/study-data.js?v=37"></script>
-  <script src="js/app.js?v=37"></script>
-  <script src="js/sandbox.js?v=37"></script>
-  <script src="js/home.js?v=37"></script>
+  <script src="js/config.js?v=38"></script>
+  <script src="js/study-data.js?v=38"></script>
+  <script src="js/app.js?v=38"></script>
+  <script src="js/sandbox.js?v=38"></script>
+  <script src="js/home.js?v=38"></script>
 </body>
 </html>
