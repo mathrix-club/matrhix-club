@@ -111,8 +111,17 @@
     return { view: VIEWS.indexOf(name) >= 0 ? name : 'home', params: new URLSearchParams(parts[1] || '') };
   }
 
+  // Between pages the browser cross-fades with the View Transitions API where it has it; else the CSS view-in runs
+  var curView = null;
   function route() {
+    var v = parseHash().view;
+    if (!firstRoute && !reduceMotion && document.startViewTransition && v !== curView) document.startViewTransition(function () { showRoute(true); });
+    else showRoute(false);
+  }
+
+  function showRoute(vt) {
     var r = parseHash();
+    curView = r.view;
     $$('[data-view]').forEach(function (s) { s.hidden = s.getAttribute('data-view') !== r.view; });
     $$('[data-nav]').forEach(function (a) {
       if (a.getAttribute('data-nav') === r.view) a.setAttribute('aria-current', 'page');
@@ -130,7 +139,7 @@
     var section = $('[data-view="' + r.view + '"]');
     section.classList.remove('view-enter');
     void section.offsetWidth; // restart the transition
-    section.classList.add('view-enter');
+    if (!vt) section.classList.add('view-enter');
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 
     if (!firstRoute && !wbOpen()) {

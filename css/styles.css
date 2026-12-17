@@ -972,3 +972,11 @@ html[data-theme] .interactive-hover-btn:focus-visible { background: var(--text);
   .orb-ring { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; width: auto; height: auto; transform: none; }
   .orb-card { position: static; min-block-size: 15rem; transform: none; }
 }
+/* -- Page change: the new page wipes up over the old one; the header stays put */
+.site-header { view-transition-name: hdr; }
+::view-transition-old(root) { animation: vt-out 0.25s var(--ease-out) both; }
+::view-transition-new(root) { animation: vt-in 0.5s var(--studio-ease) both; }
+::view-transition-old(hdr) { display: none; }
+::view-transition-new(hdr) { animation: none; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { clip-path: inset(100% 0 0 0); transform: translateY(2rem); } }
