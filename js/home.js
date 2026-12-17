@@ -1,10 +1,7 @@
 /*
- * Home page motion and the subjects accordion.
- * Hero: a 3D ramp you can drag or turn with the arrow keys. Scrolling down raises the ramp angle, slides the block, and resolves the weight F into its
- * components along (Fx = F sin theta) and across (Fy = F cos theta) the slope. GSAP ScrollTrigger ties it
- * to scroll position; with reduced motion, or without GSAP, the resolved frame is drawn once.
- * About: the paragraph lights up word by word as it scrolls through.
- * Subjects: one vertical slice per topic that widens on hover or focus.
+ * Home: the hero ramp (drag, arrow keys, scroll or sliders turn and tilt it; F splits into
+ * Fx = F sin theta and Fy = F cos theta), the About word reveal, the orbit ring and the subjects accordion.
+ * Reduced motion, or no GSAP, draws one still frame.
  */
 (function () {
   'use strict';
@@ -45,11 +42,11 @@
     ctx.restore();
   }
 
-  // view angles in degrees; drag or the arrow keys turn the model (yaw) and tip it towards you (pitch)
+  // view angles in degrees: yaw turns, pitch tips towards you
   var view = { yaw: -28, pitch: 16 };
 
-  // orthographic projection: turn about the vertical axis, then tip about the horizontal one
-  // pencil marks: each path is stroked twice with a small, seeded wobble, so the marks look hand-drawn but stay the same every frame
+  // orthographic: turn about the vertical axis, then tip
+  // pencil marks: each path stroked twice with a seeded wobble, the same every frame
   var seed = 7;
   function rnd() { seed = seed * 16807 % 2147483647; return seed / 2147483647; }
   function pencil(ctx, pts, r) {
@@ -78,7 +75,7 @@
     var deg = state.user !== null ? state.user : 8 + 24 * p, th = deg * Math.PI / 180;   // scroll: 8 deg to 32 deg
     var D = 0.4, Hm = Math.tan(Math.max(32, deg) * Math.PI / 180), H = Math.tan(th), z2 = D / 2;
 
-    // fit the floor and the steepest wedge in the frame, so the scale stays put while the ramp rises
+    // fit the floor and the steepest wedge, so the scale holds while the ramp rises
     var fit = [[-0.1, 0, -0.34], [-0.1, 0, 0.34], [1.14, 0, -0.34], [1.14, 0, 0.34], [0, Hm, -z2], [0, Hm, z2]].map(rot);
     var xs = fit.map(function (q) { return q[0]; }), ys = fit.map(function (q) { return q[1]; });
     var minX = Math.min.apply(0, xs), maxX = Math.max.apply(0, xs), minY = Math.min.apply(0, ys), maxY = Math.max.apply(0, ys);
@@ -100,7 +97,7 @@
 
     ctx.lineWidth = 1; ctx.lineJoin = 'round';
     ctx.strokeStyle = mut; poly([[-0.1, 0, -0.34], [1.14, 0, -0.34], [1.14, 0, 0.34], [-0.1, 0, 0.34]]);
-    // ground hatching under the front edge, as on an engineering drawing
+    // ground hatching under the front edge
     seed = 7; ctx.lineCap = 'round';
     var g0 = P2([-0.1, 0, 0.34]), g1 = P2([1.14, 0, 0.34]), gl = Math.hypot(g1.x - g0.x, g1.y - g0.y);
     for (var s = 10; s < gl - 4; s += 14) { var gx = g0.x + (g1.x - g0.x) * s / gl, gy = g0.y + (g1.y - g0.y) * s / gl; pencil(ctx, [{ x: gx, y: gy + 1 }, { x: gx - 7, y: gy + 9 }], 1.4); }
@@ -154,7 +151,7 @@
     readout(deg);
   }
 
-  // the sliders under the ramp: angle and weight, with Fx and Fy worked out
+  // sliders under the ramp: angle and weight
   var tIn = document.getElementById('hp-theta'), fIn = document.getElementById('hp-f'), readEl = document.getElementById('hp-read'), lastRead = '';
   function fill(el) { el.style.setProperty('--fill', ((el.value - el.min) / (el.max - el.min) * 100) + '%'); }
   function readout(deg) {
@@ -173,7 +170,7 @@
     fIn.addEventListener('input', function () { state.F = +fIn.value; draw(); });
   }
 
-  // turning: a mouse or pen drags both ways; touch only turns sideways, so a vertical swipe still scrolls the page
+  // a mouse drags both ways; touch only turns sideways, so a vertical swipe still scrolls
   function turn(dy, dp) {
     view.yaw = Math.max(-65, Math.min(15, view.yaw + dy));     // the slope face stays in view
     view.pitch = Math.max(0, Math.min(40, view.pitch + dp));
@@ -230,7 +227,7 @@
       if (!t) { t = { topic: d.topic, subject: d.subject, los: [] }; topics.push(t); }
       t.los.push(d);
     });
-    // LO numbers match the Study Hub: position of the folder within its grade
+    // LO numbers match the Study Hub
     function loNum(d) { return DATA.filter(function (x) { return x.grade === d.grade; }).indexOf(d) + 1; }
     hacc.innerHTML = topics.map(function (t, i) {
       return '<div class="hacc-slice' + (i === 0 ? ' is-open' : '') + '" role="listitem" data-subject="' + t.subject + '">' +
@@ -248,7 +245,7 @@
     hacc.addEventListener('focusin', function (e) { openSlice(e.target.closest('.hacc-slice')); });
   }
 
-  // Orbit: the ring turns with scroll through its section, and a mouse tilts it a little
+  // Orbit: turns with scroll, a mouse tilts it
   var ring = document.getElementById('orb-ring');
   if (ring && !reduceMotion) {
     var stage = ring.parentNode, live = false, raf = 0;
@@ -274,6 +271,6 @@
     stage.addEventListener('pointerleave', function () { tgt.px = 0; tgt.rx = 0; kick(); });
   }
 
-  // views start hidden; recompute trigger positions once each new view has laid out
+  // views start hidden; refresh triggers once a view has laid out
   if (ST) document.addEventListener('mathrix:route', function () { ST.refresh(); draw(); });
 })();
