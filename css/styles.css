@@ -979,3 +979,4 @@ html[data-theme] .interactive-hover-btn:focus-visible { background: var(--text);
 ::view-transition-new(hdr) { animation: none; }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { clip-path: inset(100% 0 0 0); transform: translateY(2rem); } }
+.hp-ctl { padding: 0 1rem 1rem; }

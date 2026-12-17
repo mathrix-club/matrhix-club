@@ -1,10 +1,7 @@
 /*
- * Home page motion and the subjects accordion.
- * Hero: a 3D ramp you can drag or turn with the arrow keys. Scrolling down raises the ramp angle, slides the block, and resolves the weight F into its
- * components along (Fx = F sin theta) and across (Fy = F cos theta) the slope. GSAP ScrollTrigger ties it
- * to scroll position; with reduced motion, or without GSAP, the resolved frame is drawn once.
- * About: the paragraph lights up word by word as it scrolls through.
- * Subjects: one vertical slice per topic that widens on hover or focus.
+ * Home: the hero ramp (drag, arrow keys, scroll or sliders turn and tilt it; F splits into
+ * Fx = F sin theta and Fy = F cos theta), the About word reveal, the orbit ring and the subjects accordion.
+ * Reduced motion, or no GSAP, draws one still frame.
  */
 (function () {
   'use strict';
@@ -17,7 +14,7 @@
 
   /* ---------- hero plane ---------- */
   var cv = document.getElementById('hp-canvas'), hero = document.getElementById('hero');
-  var state = { p: reduceMotion ? 1 : 0 };
+  var state = { p: reduceMotion ? 1 : 0, user: null, F: 50 };   // user: the angle a visitor set with the slider
 
   function arrow(ctx, x0, y0, x1, y1, color, label, dashed) {
     var dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy);
@@ -45,11 +42,11 @@
     ctx.restore();
   }
 
-  // view angles in degrees; drag or the arrow keys turn the model (yaw) and tip it towards you (pitch)
+  // view angles in degrees: yaw turns, pitch tips towards you
   var view = { yaw: -28, pitch: 16 };
 
-  // orthographic projection: turn about the vertical axis, then tip about the horizontal one
-  // pencil marks: each path is stroked twice with a small, seeded wobble, so the marks look hand-drawn but stay the same every frame
+  // orthographic: turn about the vertical axis, then tip
+  // pencil marks: each path stroked twice with a seeded wobble, the same every frame
   var seed = 7;
   function rnd() { seed = seed * 16807 % 2147483647; return seed / 2147483647; }
   function pencil(ctx, pts, r) {
@@ -75,10 +72,10 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
     var p = state.p, ink = css('--text'), mut = css('--text-3'), surf = css('--surface');
-    var th = (8 + 24 * p) * Math.PI / 180;                       // 8 deg to 32 deg
-    var D = 0.4, Hm = Math.tan(32 * Math.PI / 180), H = Math.tan(th), z2 = D / 2;
+    var deg = state.user !== null ? state.user : 8 + 24 * p, th = deg * Math.PI / 180;   // scroll: 8 deg to 32 deg
+    var D = 0.4, Hm = Math.tan(Math.max(32, deg) * Math.PI / 180), H = Math.tan(th), z2 = D / 2;
 
-    // fit the floor and the steepest wedge in the frame, so the scale stays put while the ramp rises
+    // fit the floor and the steepest wedge, so the scale holds while the ramp rises
     var fit = [[-0.1, 0, -0.34], [-0.1, 0, 0.34], [1.14, 0, -0.34], [1.14, 0, 0.34], [0, Hm, -z2], [0, Hm, z2]].map(rot);
     var xs = fit.map(function (q) { return q[0]; }), ys = fit.map(function (q) { return q[1]; });
     var minX = Math.min.apply(0, xs), maxX = Math.max.apply(0, xs), minY = Math.min.apply(0, ys), maxY = Math.max.apply(0, ys);
@@ -100,7 +97,7 @@
 
     ctx.lineWidth = 1; ctx.lineJoin = 'round';
     ctx.strokeStyle = mut; poly([[-0.1, 0, -0.34], [1.14, 0, -0.34], [1.14, 0, 0.34], [-0.1, 0, 0.34]]);
-    // ground hatching under the front edge, as on an engineering drawing
+    // ground hatching under the front edge
     seed = 7; ctx.lineCap = 'round';
     var g0 = P2([-0.1, 0, 0.34]), g1 = P2([1.14, 0, 0.34]), gl = Math.hypot(g1.x - g0.x, g1.y - g0.y);
     for (var s = 10; s < gl - 4; s += 14) { var gx = g0.x + (g1.x - g0.x) * s / gl, gy = g0.y + (g1.y - g0.y) * s / gl; pencil(ctx, [{ x: gx, y: gy + 1 }, { x: gx - 7, y: gy + 9 }], 1.4); }
@@ -132,7 +129,7 @@
     ctx.save(); ctx.strokeStyle = mut; ctx.lineWidth = 1.2; pencil(ctx, pl, 1.6); ctx.restore();
 
     // F resolves: the components grow out of the weight as p rises
-    var L = 0.24, q = Math.max(0, Math.min(1, (p - 0.1) / 0.6));
+    var L = 0.09 + 0.003 * state.F, q = state.user !== null ? 1 : Math.max(0, Math.min(1, (p - 0.1) / 0.6));
     var c = P2(C), F = P2([C[0], C[1] - L, 0]);
     var Fx = P2([C[0] + d[0] * L * Math.sin(th) * q, C[1] + d[1] * L * Math.sin(th) * q, 0]);
     var Fy = P2([C[0] - n[0] * L * Math.cos(th) * q, C[1] - n[1] * L * Math.cos(th) * q, 0]);
@@ -151,9 +148,29 @@
     var tw = ctx.measureText('θ = 00.0°').width; ctx.strokeStyle = mut; pencil(ctx, [{ x: 14, y: 33 }, { x: 16 + tw * 0.5, y: 34 }, { x: 18 + tw, y: 32 }], 1.2);
     ctx.fillStyle = css('--text-2'); ctx.textAlign = 'right';
     ctx.fillText('Drag to turn', w - 16, 26);
+    readout(deg);
   }
 
-  // turning: a mouse or pen drags both ways; touch only turns sideways, so a vertical swipe still scrolls the page
+  // sliders under the ramp: angle and weight
+  var tIn = document.getElementById('hp-theta'), fIn = document.getElementById('hp-f'), readEl = document.getElementById('hp-read'), lastRead = '';
+  function fill(el) { el.style.setProperty('--fill', ((el.value - el.min) / (el.max - el.min) * 100) + '%'); }
+  function readout(deg) {
+    if (!tIn) return;
+    if (state.user === null) tIn.value = Math.round(deg);
+    var r = deg * Math.PI / 180, html = '<div><dt>Along the slope</dt><dd>' + (state.F * Math.sin(r)).toFixed(1) + ' N</dd></div>' +
+      '<div><dt>Across the slope</dt><dd>' + (state.F * Math.cos(r)).toFixed(1) + ' N</dd></div>';
+    if (html === lastRead) return;
+    lastRead = html; readEl.innerHTML = html;
+    document.getElementById('hp-theta-out').textContent = Math.round(deg) + '°';
+    document.getElementById('hp-f-out').textContent = state.F + ' N';
+    fill(tIn); fill(fIn);
+  }
+  if (tIn) {
+    tIn.addEventListener('input', function () { state.user = +tIn.value; draw(); });
+    fIn.addEventListener('input', function () { state.F = +fIn.value; draw(); });
+  }
+
+  // a mouse drags both ways; touch only turns sideways, so a vertical swipe still scrolls
   function turn(dy, dp) {
     view.yaw = Math.max(-65, Math.min(15, view.yaw + dy));     // the slope face stays in view
     view.pitch = Math.max(0, Math.min(40, view.pitch + dp));
@@ -210,7 +227,7 @@
       if (!t) { t = { topic: d.topic, subject: d.subject, los: [] }; topics.push(t); }
       t.los.push(d);
     });
-    // LO numbers match the Study Hub: position of the folder within its grade
+    // LO numbers match the Study Hub
     function loNum(d) { return DATA.filter(function (x) { return x.grade === d.grade; }).indexOf(d) + 1; }
     hacc.innerHTML = topics.map(function (t, i) {
       return '<div class="hacc-slice' + (i === 0 ? ' is-open' : '') + '" role="listitem" data-subject="' + t.subject + '">' +
@@ -228,7 +245,7 @@
     hacc.addEventListener('focusin', function (e) { openSlice(e.target.closest('.hacc-slice')); });
   }
 
-  // Orbit: the ring turns with scroll through its section, and a mouse tilts it a little
+  // Orbit: turns with scroll, a mouse tilts it
   var ring = document.getElementById('orb-ring');
   if (ring && !reduceMotion) {
     var stage = ring.parentNode, live = false, raf = 0;
@@ -254,6 +271,6 @@
     stage.addEventListener('pointerleave', function () { tgt.px = 0; tgt.rx = 0; kick(); });
   }
 
-  // views start hidden; recompute trigger positions once each new view has laid out
+  // views start hidden; refresh triggers once a view has laid out
   if (ST) document.addEventListener('mathrix:route', function () { ST.refresh(); draw(); });
 })();

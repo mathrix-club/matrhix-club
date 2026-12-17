@@ -118,7 +118,7 @@
   var curView = null;
   function route() {
     var v = parseHash().view;
-    if (!firstRoute && !reduceMotion && document.startViewTransition && v !== curView) document.startViewTransition(function () { showRoute(true); });
+    if (!firstRoute && !reduceMotion && document.startViewTransition && v !== curView) document.startViewTransition(function () { showRoute(true); }).ready.catch(function () {});   // a hidden tab skips the animation
     else showRoute(false);
   }
 
@@ -850,6 +850,25 @@
   renderTeam();
   renderContact();
   syncStudyUI();
+  /* ---------- click feedback: buttons, tabs and nav links dip a little and a ripple spreads from the pointer ---------- */
+  var PRESSABLE = '.interactive-hover-btn, .btn, .nav-link, .nav-join, .tab, .seg-btn, .pl-btn, .theme-opt, .wb-tab, .wb-play, .bento-done, .social';
+  if (!reduceMotion && Element.prototype.animate) {
+    document.addEventListener('pointerdown', function (e) {
+      var el = e.button === 0 && e.target.closest && e.target.closest(PRESSABLE);
+      if (!el) return;
+      var b = el.getBoundingClientRect(), r = Math.hypot(b.width, b.height);
+      if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+      var clip = document.createElement('span'), dot = document.createElement('span');
+      clip.setAttribute('aria-hidden', 'true');
+      clip.style.cssText = 'position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit';
+      dot.style.cssText = 'position:absolute;left:' + (e.clientX - b.left - r) + 'px;top:' + (e.clientY - b.top - r) + 'px;width:' + 2 * r + 'px;height:' + 2 * r + 'px;border-radius:50%;background:currentColor;opacity:0';
+      clip.appendChild(dot); el.appendChild(clip);
+      dot.animate([{ transform: 'scale(0)', opacity: 0.3 }, { transform: 'scale(1)', opacity: 0 }], { duration: 560, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' })
+        .onfinish = function () { clip.remove(); };
+      el.animate([{ transform: 'scale(1)' }, { transform: 'scale(0.96)', offset: 0.35 }, { transform: 'scale(1)' }], { duration: 280, easing: 'ease-out' });
+    }, { passive: true });
+  }
+
   window.addEventListener('hashchange', route);
   route();
 })();

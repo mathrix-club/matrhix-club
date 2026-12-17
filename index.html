@@ -23,9 +23,9 @@
   <link rel="icon" type="image/svg+xml" href="mark.svg">
 
   <link rel="preload" href="fonts/CabinetGrotesk-Extrabold.otf" as="font" type="font/otf" crossorigin>
-  <link rel="stylesheet" href="fonts/fonts.css?v=48">
+  <link rel="stylesheet" href="fonts/fonts.css?v=51">
 
-  <link rel="stylesheet" href="css/styles.css?v=48">
+  <link rel="stylesheet" href="css/styles.css?v=51">
 </head>
 <body class="font-body antialiased">
 
@@ -126,12 +126,19 @@
           </div>
           <figure class="hp-figure">
             <canvas id="hp-canvas" class="hp-canvas" tabindex="0" role="img" aria-label="A block on a ramp in 3D, with its weight split into parts along and across the slope. Drag it, or use the arrow keys, to turn it."></canvas>
+            <div class="hp-ctl">
+              <div class="sbx-controls">
+                <label class="sbx-ctl"><span>Angle &theta;</span><input class="range" type="range" id="hp-theta" min="5" max="40" step="1" value="8"><output for="hp-theta" id="hp-theta-out">8&deg;</output></label>
+                <label class="sbx-ctl"><span>Weight F (N)</span><input class="range" type="range" id="hp-f" min="10" max="100" step="5" value="50"><output for="hp-f" id="hp-f-out">50 N</output></label>
+              </div>
+              <dl class="sbx-read" id="hp-read"></dl>
+            </div>
             <figcaption>
               <ol class="hp-specs">
                 <li><b>1</b> F, the weight of the block</li>
                 <li><b>2</b> Fx = F sin&theta;, the part along the slope</li>
                 <li><b>3</b> Fy = F cos&theta;, the part across the slope</li>
-                <li><b>4</b> &theta;, the ramp angle, which rises as you scroll</li>
+                <li><b>4</b> &theta;, the ramp angle: scroll, or set it with the slider</li>
               </ol>
             </figcaption>
           </figure>
@@ -505,10 +512,10 @@
 
   <script src="vendor/gsap-3.12.5.min.js"></script>
   <script src="vendor/ScrollTrigger-3.12.5.min.js"></script>
-  <script src="js/config.js?v=48"></script>
-  <script src="js/study-data.js?v=48"></script>
-  <script src="js/app.js?v=48"></script>
-  <script src="js/sandbox.js?v=48"></script>
-  <script src="js/home.js?v=48"></script>
+  <script src="js/config.js?v=51"></script>
+  <script src="js/study-data.js?v=51"></script>
+  <script src="js/app.js?v=51"></script>
+  <script src="js/sandbox.js?v=51"></script>
+  <script src="js/home.js?v=51"></script>
 </body>
 </html>
