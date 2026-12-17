@@ -203,7 +203,8 @@
   /* ---------- Subjects: horizontal accordion, one slice per topic ---------- */
   var hacc = document.getElementById('hacc');
   if (hacc) {
-    var topics = [];
+    var topics = [], label = {};
+    ((window.MATHRIX_CONFIG || {}).clubs || []).forEach(function (c) { c.subjects.forEach(function (x) { label[x.id] = x.label; }); });
     DATA.forEach(function (d) {
       var t = topics.filter(function (x) { return x.topic === d.topic && x.subject === d.subject; })[0];
       if (!t) { t = { topic: d.topic, subject: d.subject, los: [] }; topics.push(t); }
@@ -213,7 +214,7 @@
     function loNum(d) { return DATA.filter(function (x) { return x.grade === d.grade; }).indexOf(d) + 1; }
     hacc.innerHTML = topics.map(function (t, i) {
       return '<div class="hacc-slice' + (i === 0 ? ' is-open' : '') + '" role="listitem" data-subject="' + t.subject + '">' +
-        '<p class="hacc-label"><span>' + (t.subject === 'math' ? 'Math' : 'Mechanics') + '</span> ' + esc(t.topic) + '</p>' +
+        '<p class="hacc-label"><span>' + esc(label[t.subject] || t.subject) + '</span> ' + esc(t.topic) + '</p>' +
         '<div class="hacc-body"><ul>' + t.los.map(function (d) {
           return '<li><b>G' + d.grade + ' LO' + loNum(d) + '</b> ' + esc(d.title) + '</li>';
         }).join('') + '</ul>' +

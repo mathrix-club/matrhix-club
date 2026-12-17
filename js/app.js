@@ -27,7 +27,10 @@
     pdf: { label: 'PDFs', icon: 'pdf' },
     worksheet: { label: 'Worksheets', icon: 'worksheet' }
   };
-  var SUBJECT_LABEL = { math: 'Math', mechanics: 'Mechanics' };
+  // every club's subjects, from clubs in config.js
+  var SUBJECTS = [].concat.apply([], (CFG.clubs || []).map(function (c) { return c.subjects; }));
+  var SUBJECT_LABEL = {};
+  SUBJECTS.forEach(function (x) { SUBJECT_LABEL[x.id] = x.label; });
 
   /* ---------- brand: SITE_BRAND_NAME and SITE_TAGLINE from config.js ---------- */
   var BRAND = window.SITE_BRAND_NAME || 'MATHRIX';
@@ -197,7 +200,6 @@
   /* ---------- Study Hub: bento folders ---------- */
   var PLAYLISTS = CFG.playlists || [];
   var FORMULAS = window.MATHRIX_FORMULAS || {};
-  var SUBJECTS = [{ id: 'math', label: 'Math' }, { id: 'mechanics', label: 'Mechanics' }];
   var state = { grade: '10', subject: 'all', q: '' };
   var bentoEl = $('#bento');
   var countEl = $('#study-count');
@@ -385,7 +387,7 @@
     var g = params.get('grade'), s = params.get('subject'), t = params.get('topic');
     var q = params.get('q');
     if (g === '10' || g === '11') { state.grade = g; changed = true; }
-    if (s === 'math' || s === 'mechanics' || s === 'all') { state.subject = s; changed = true; }
+    if (s === 'all' || SUBJECT_LABEL.hasOwnProperty(s)) { state.subject = s; changed = true; }
     if (q !== null || t || s) { state.q = q || ''; changed = true; }   // a link without q clears an old search
     if (changed || !bentoEl.children.length) syncStudyUI();
     if (t) {
