@@ -49,6 +49,17 @@
   var view = { yaw: -28, pitch: 16 };
 
   // orthographic projection: turn about the vertical axis, then tip about the horizontal one
+  // pencil marks: each path is stroked twice with a small, seeded wobble, so the marks look hand-drawn but stay the same every frame
+  var seed = 7;
+  function rnd() { seed = seed * 16807 % 2147483647; return seed / 2147483647; }
+  function pencil(ctx, pts, r) {
+    for (var pass = 0; pass < 2; pass++) {
+      ctx.beginPath();
+      pts.forEach(function (o, i) { var x = o.x + (rnd() - 0.5) * r, y = o.y + (rnd() - 0.5) * r; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
+      ctx.stroke();
+    }
+  }
+
   function rot(v) {
     var a = view.yaw * Math.PI / 180, b = view.pitch * Math.PI / 180;
     var x = v[0] - 0.5, y = v[1], z = v[2];
@@ -89,6 +100,10 @@
 
     ctx.lineWidth = 1; ctx.lineJoin = 'round';
     ctx.strokeStyle = mut; poly([[-0.1, 0, -0.34], [1.14, 0, -0.34], [1.14, 0, 0.34], [-0.1, 0, 0.34]]);
+    // ground hatching under the front edge, as on an engineering drawing
+    seed = 7; ctx.lineCap = 'round';
+    var g0 = P2([-0.1, 0, 0.34]), g1 = P2([1.14, 0, 0.34]), gl = Math.hypot(g1.x - g0.x, g1.y - g0.y);
+    for (var s = 10; s < gl - 4; s += 14) { var gx = g0.x + (g1.x - g0.x) * s / gl, gy = g0.y + (g1.y - g0.y) * s / gl; pencil(ctx, [{ x: gx, y: gy + 1 }, { x: gx - 7, y: gy + 9 }], 1.4); }
     ctx.strokeStyle = ink;
     faces([
       [[0, 0, z2], [1, 0, z2], [0, H, z2]], [[0, 0, -z2], [1, 0, -z2], [0, H, -z2]],
@@ -111,6 +126,11 @@
       [at(1, -1, -1), at(1, 1, -1), at(1, 1, 1), at(1, -1, 1)]
     ]);
 
+    // a pencil loop round the block, like a note on a worksheet
+    var cb = P2(C), R = bs * k * 1.05, pl = [];
+    for (var j = 0; j <= 26; j++) { var an = -0.6 + j / 26 * Math.PI * 2.15, rr = R * (1 + (rnd() - 0.5) * 0.12); pl.push({ x: cb.x + Math.cos(an) * rr * 1.3, y: cb.y + Math.sin(an) * rr }); }
+    ctx.save(); ctx.strokeStyle = mut; ctx.lineWidth = 1.2; pencil(ctx, pl, 1.6); ctx.restore();
+
     // F resolves: the components grow out of the weight as p rises
     var L = 0.24, q = Math.max(0, Math.min(1, (p - 0.1) / 0.6));
     var c = P2(C), F = P2([C[0], C[1] - L, 0]);
@@ -128,6 +148,7 @@
 
     ctx.fillStyle = ink; ctx.font = '12px "JetBrains Mono", monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     ctx.fillText('θ = ' + (th * 180 / Math.PI).toFixed(1) + '°', 16, 26);
+    var tw = ctx.measureText('θ = 00.0°').width; ctx.strokeStyle = mut; pencil(ctx, [{ x: 14, y: 33 }, { x: 16 + tw * 0.5, y: 34 }, { x: 18 + tw, y: 32 }], 1.2);
     ctx.fillStyle = css('--text-2'); ctx.textAlign = 'right';
     ctx.fillText('Drag to turn', w - 16, 26);
   }
