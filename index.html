@@ -6,6 +6,11 @@
   <title>MATHRIX | Math &amp; Mechanics Club</title>
   <meta name="description" content="MATHRIX is The Mathrix Club: Math and Mechanics explained for Grade 10 and Grade 11 students, with concept folders, video playlists and a team you can message.">
   <meta name="theme-color" content="#f5f4f0">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MATHRIX">
+  <meta property="og:title" content="MATHRIX | Math &amp; Mechanics Club">
+  <meta property="og:description" content="Math and Mechanics explained for Grade 10 and Grade 11 students, with concept folders, video playlists and a team you can message.">
+  <meta property="og:url" content="https://mathrix-club.github.io/matrhix-club/">
   <script>
     /* Apply the saved study theme before anything paints. */
     (function () {
@@ -17,31 +22,9 @@
   </script>
   <link rel="icon" type="image/svg+xml" href="mark.svg">
 
-  <link rel="stylesheet" href="fonts/fonts.css?v=26">
+  <link rel="stylesheet" href="fonts/fonts.css?v=37">
 
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            void: '#05080d',
-            ink: '#0a121b',
-            neon: '#27e8ff',
-            mint: '#3df5a8',
-            chalk: '#e6f5f3',
-            mist: 'var(--text-3)'
-          },
-          fontFamily: {
-            display: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'sans-serif'],
-            body: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
-          }
-        }
-      }
-    };
-  </script>
-  <link rel="stylesheet" href="css/styles.css?v=26">
+  <link rel="stylesheet" href="css/styles.css?v=37">
 </head>
 <body class="font-body antialiased">
 
@@ -101,9 +84,9 @@
       <a class="nav-join" href="#" data-join target="_blank" rel="noopener noreferrer">Join<span class="sr-only"> the club (opens a form in a new tab)</span></a>
       <div class="theme-switch" id="theme-switch" role="radiogroup" aria-label="Colour palette">
         <span class="theme-thumb" aria-hidden="true"></span>
-        <button type="button" role="radio" class="theme-opt" data-theme-opt="focus" aria-checked="true" title="Nordic Study"><span class="finish-dot" aria-hidden="true"></span><span class="theme-name" aria-hidden="true">Nordic</span><span class="sr-only">Nordic Study</span></button>
+        <button type="button" role="radio" class="theme-opt" data-theme-opt="focus" aria-checked="false" tabindex="-1" title="Nordic Study"><span class="finish-dot" aria-hidden="true"></span><span class="theme-name" aria-hidden="true">Nordic</span><span class="sr-only">Nordic Study</span></button>
         <button type="button" role="radio" class="theme-opt" data-theme-opt="black" aria-checked="false" tabindex="-1" title="Carbon Pro"><span class="finish-dot" aria-hidden="true"></span><span class="theme-name" aria-hidden="true">Carbon</span><span class="sr-only">Carbon Pro</span></button>
-        <button type="button" role="radio" class="theme-opt" data-theme-opt="light" aria-checked="false" tabindex="-1" title="Editorial Paper"><span class="finish-dot" aria-hidden="true"></span><span class="theme-name" aria-hidden="true">Paper</span><span class="sr-only">Editorial Paper</span></button>
+        <button type="button" role="radio" class="theme-opt" data-theme-opt="light" aria-checked="true" title="Editorial Paper"><span class="finish-dot" aria-hidden="true"></span><span class="theme-name" aria-hidden="true">Paper</span><span class="sr-only">Editorial Paper</span></button>
       </div>
 
       <button type="button" id="menu-btn" class="menu-btn md:hidden" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
@@ -276,42 +259,6 @@
       </div>
     </section>
 
-    <!-- Study Workbench: slide-over opened from a topic folder -->
-    <div class="wb" id="workbench" hidden>
-      <div class="wb-backdrop" data-wb-close></div>
-      <aside class="wb-panel" role="dialog" aria-modal="true" aria-labelledby="wb-title">
-        <header class="wb-head">
-          <div>
-            <p class="wb-meta" id="wb-meta"></p>
-            <h2 class="wb-title font-display" id="wb-title" tabindex="-1"></h2>
-          </div>
-          <button type="button" class="wb-close" data-wb-close aria-label="Close workbench">
-            <svg class="icon icon-md" aria-hidden="true"><use href="#i-close"/></svg>
-          </button>
-        </header>
-
-        <div class="wb-split">
-          <section class="wb-pane wb-left" aria-label="Overview, video and formulas">
-            <div class="wb-overview" id="wb-overview"></div>
-            <div class="wb-video" id="wb-video"></div>
-            <div class="wb-formulas" id="wb-formulas">
-              <h3 class="wb-acc-k">Key formulas</h3>
-              <div class="wb-formula-list" id="wb-formula-list"></div>
-            </div>
-          </section>
-
-          <section class="wb-pane wb-right" aria-label="Study material">
-            <div class="wb-tabs" role="tablist" aria-label="Study material" id="wb-tabs">
-              <button type="button" role="tab" class="wb-tab" id="wb-tab-notes" data-kind="notes" aria-controls="wb-tabpanel">Concept Notes</button>
-              <button type="button" role="tab" class="wb-tab" id="wb-tab-pdf" data-kind="pdf" aria-controls="wb-tabpanel">Worked Examples</button>
-              <button type="button" role="tab" class="wb-tab" id="wb-tab-worksheet" data-kind="worksheet" aria-controls="wb-tabpanel">Practice Worksheets</button>
-            </div>
-            <div class="wb-tabpanel" id="wb-tabpanel" role="tabpanel" tabindex="0"></div>
-          </section>
-        </div>
-      </aside>
-    </div>
-
     <!-- ============ TEAM ============ -->
     <section data-view="team" aria-labelledby="team-title" hidden>
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -443,7 +390,7 @@
           <p>The Join buttons open a Google Form. What you enter there goes to Google and to the club, under Google's own privacy policy.</p>
 
           <h2 class="block-title font-display">Other services</h2>
-          <p>Like any website, loading this one shares your IP address with the services that deliver it: GitHub Pages hosts the site and Tailwind's CDN supplies the layout styles. The fonts and the animation library are served from this site. YouTube, Google Drive, WhatsApp and the social links are only contacted when you open them. The YouTube numbers on the Contact page are fetched by the club, not by your browser.</p>
+          <p>Like any website, loading this one shares your IP address with the services that deliver it: GitHub Pages hosts the site. The fonts, the styles and the animation library are served from this site too. YouTube, Google Drive, WhatsApp and the social links are only contacted when you open them. The YouTube numbers on the Contact page are fetched by the club, not by your browser.</p>
 
           <h2 class="block-title font-display">Questions</h2>
           <p>To ask about your data or to have a message deleted, contact a club member on the <a href="#/contact">Contact page</a>.</p>
@@ -451,6 +398,42 @@
       </div>
     </section>
   </main>
+
+  <!-- Study Workbench: slide-over opened from a topic folder -->
+  <div class="wb" id="workbench" hidden>
+    <div class="wb-backdrop" data-wb-close></div>
+    <aside class="wb-panel" role="dialog" aria-modal="true" aria-labelledby="wb-title">
+      <header class="wb-head">
+        <div>
+          <p class="wb-meta" id="wb-meta"></p>
+          <h2 class="wb-title font-display" id="wb-title" tabindex="-1"></h2>
+        </div>
+        <button type="button" class="wb-close" data-wb-close aria-label="Close workbench">
+          <svg class="icon icon-md" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </header>
+
+      <div class="wb-split">
+        <section class="wb-pane wb-left" aria-label="Overview, video and formulas">
+          <div class="wb-overview" id="wb-overview"></div>
+          <div class="wb-video" id="wb-video"></div>
+          <div class="wb-formulas" id="wb-formulas">
+            <h3 class="wb-acc-k">Key formulas</h3>
+            <div class="wb-formula-list" id="wb-formula-list"></div>
+          </div>
+        </section>
+
+        <section class="wb-pane wb-right" aria-label="Study material">
+          <div class="wb-tabs" role="tablist" aria-label="Study material" id="wb-tabs">
+            <button type="button" role="tab" class="wb-tab" id="wb-tab-notes" data-kind="notes" aria-controls="wb-tabpanel">Concept Notes</button>
+            <button type="button" role="tab" class="wb-tab" id="wb-tab-pdf" data-kind="pdf" aria-controls="wb-tabpanel">Worked Examples</button>
+            <button type="button" role="tab" class="wb-tab" id="wb-tab-worksheet" data-kind="worksheet" aria-controls="wb-tabpanel">Practice Worksheets</button>
+          </div>
+          <div class="wb-tabpanel" id="wb-tabpanel" role="tabpanel" tabindex="0"></div>
+        </section>
+      </div>
+    </aside>
+  </div>
 
   <footer class="site-footer">
     <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-10 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
@@ -480,10 +463,10 @@
 
   <script src="vendor/gsap-3.12.5.min.js"></script>
   <script src="vendor/ScrollTrigger-3.12.5.min.js"></script>
-  <script src="js/config.js?v=26"></script>
-  <script src="js/study-data.js?v=26"></script>
-  <script src="js/app.js?v=26"></script>
-  <script src="js/sandbox.js?v=26"></script>
-  <script src="js/home.js?v=26"></script>
+  <script src="js/config.js?v=37"></script>
+  <script src="js/study-data.js?v=37"></script>
+  <script src="js/app.js?v=37"></script>
+  <script src="js/sandbox.js?v=37"></script>
+  <script src="js/home.js?v=37"></script>
 </body>
 </html>

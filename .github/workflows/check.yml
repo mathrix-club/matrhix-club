@@ -1,0 +1,20 @@
+name: Site checks
+
+# Runs scripts/check.mjs on every push and pull request: links and files exist, scripts parse,
+# the ?v= numbers match, no emoji, no placeholder domains, no API keys, and the size budgets hold.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check.mjs

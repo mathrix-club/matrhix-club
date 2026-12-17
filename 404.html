@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | MATHRIX</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f5f4f0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke-width=%223%22 stroke-linecap=%22square%22 stroke-linejoin=%22miter%22%3E %3Cstyle%3E .i %7B stroke: #141413; %7D .x %7B stroke: #C85A32; %7D .y %7B stroke: #4A7C59; %7D .a %7B fill: #141413; stroke: none; %7D %40media (prefers-color-scheme: dark) %7B .i %7B stroke: #F5F4F0; %7D .a %7B fill: #F5F4F0; %7D %7D %3C/style%3E %3C%21-- left half of the M: a stem and the arm falling to the origin (24,28) --%3E %3Cpath class=%22i%22 d=%22M6 40V10l18 18%22/%3E %3C%21-- F: the resultant, rising from the origin at 45 degrees to the arrow tip (42,10) --%3E %3Cpath class=%22i%22 d=%22M24 28l12.3-12.3%22/%3E %3Cpath class=%22a%22 d=%22M42 10l-3.2 8.1-4.9-4.9z%22/%3E %3C%21-- Fx: the component along the ground, dashed --%3E %3Cpath class=%22x%22 d=%22M24 28h18%22 stroke-dasharray=%224 3.5%22 stroke-linecap=%22butt%22/%3E %3C%21-- Fy: the component that is also the right stem; the stem continues below --%3E %3Cpath class=%22y%22 d=%22M42 28V10%22/%3E %3Cpath class=%22i%22 d=%22M42 40V28%22/%3E %3C/svg%3E">
+  <script>
+    /* Same saved theme as the main site. */
+    try { var t = localStorage.getItem('mathrix-theme'); if (t === 'focus' || t === 'black' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
+  <!-- Styles are inline because this page can be served from any depth of the site. -->
+  <style>
+    :root, [data-theme='light'] { --bg: #f5f4f0; --text: #141413; --text-2: #36342f; color-scheme: light; }
+    [data-theme='focus'] { --bg: #11161d; --text: #edece8; --text-2: #c8c7c1; color-scheme: dark; }
+    [data-theme='black'] { --bg: #09090b; --text: #f4f4f5; --text-2: #d4d4d8; color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 2rem 1.25rem; background: var(--bg); color: var(--text);
+      font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; line-height: 1.6; }
+    main { max-inline-size: 34rem; }
+    .code { margin: 0; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-2); }
+    h1 { margin: 0.5rem 0 0.75rem; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.05; letter-spacing: -0.03em; }
+    p { margin: 0 0 1.5rem; color: var(--text-2); }
+    a { display: inline-block; padding: 0.7rem 1.2rem; border: 1px solid var(--text); color: var(--text); text-decoration: none; font-weight: 600; }
+    a:hover { background: var(--text); color: var(--bg); }
+    a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="code">Error 404</p>
+    <h1>This page is not here.</h1>
+    <p>The address may be mistyped, or the page has moved. Every MATHRIX page starts from the home page.</p>
+    <a id="home" href="/">Go to the home page</a>
+  </main>
+  <script>
+    /* On GitHub Pages the site lives under /<repo>/, so point the link there. */
+    if (/\.github\.io$/.test(location.hostname)) {
+      var first = location.pathname.split('/')[1];
+      if (first) document.getElementById('home').setAttribute('href', '/' + first + '/');
+    }
+  </script>
+</body>
+</html>

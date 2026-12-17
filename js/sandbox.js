@@ -27,10 +27,7 @@
   function v(t) { return 3 * t * t - 12 * t + 9; }
   function acc(t) { return 6 * t - 12; }
 
-  // self-check: tan 20deg = 0.36 < 0.5 holds, tan 30deg = 0.58 > 0.5 slides; v = 0 at t = 1 and t = 3
-  console.assert(!planeState(20, 4, 0.5, 0.3).sliding && planeState(30, 4, 0.5, 0.3).sliding, 'plane threshold');
-  console.assert(Math.abs(planeState(30, 2, 0.5, 0.3).a - G * (0.5 - 0.3 * Math.cos(Math.PI / 6))) < 1e-9, 'plane acceleration');
-  console.assert(v(1) === 0 && v(3) === 0 && acc(2) === 0, 'calculus');
+  // the self-checks for these functions run in scripts/check.mjs
 
   /* ---------- canvas helper ---------- */
   function fit(cv, ratio) {
