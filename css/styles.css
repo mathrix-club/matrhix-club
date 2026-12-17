@@ -980,3 +980,5 @@ html[data-theme] .interactive-hover-btn:focus-visible { background: var(--text);
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { clip-path: inset(100% 0 0 0); transform: translateY(2rem); } }
 .hp-ctl { padding: 0 1rem 1rem; }
+.sbx-tools { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+.sbx-tools button { min-block-size: 2.75rem; margin: 0; padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; }

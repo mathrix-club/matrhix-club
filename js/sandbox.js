@@ -175,10 +175,33 @@
     drawCalc();
   });
 
+  /* ---------- share link: #/study?fig=1&theta=..&m=..&mus=..&muk=.. or fig=2&t=.. ---------- */
+  var KEYS = { 1: { theta: inputs.theta, m: inputs.m, mus: inputs.muS, muk: inputs.muK }, 2: { t: tIn } };
+  function applyLink() {
+    var q = location.hash.split('?')[1], p = new URLSearchParams(q || ''), set = KEYS[p.get('fig')];
+    if (!/^#\/study/.test(location.hash) || !set) return;
+    Object.keys(set).forEach(function (k) { var v = p.get(k); if (v !== null && isFinite(v)) set[k].value = v; });   // the range clamps and snaps it
+    drawAll();
+    (p.get('fig') === '1' ? pc : cc).closest('figure').scrollIntoView({ block: 'center' });
+  }
+  document.addEventListener('mathrix:route', function (e) { if (e.detail === 'study') applyLink(); });
+  [].forEach.call(document.querySelectorAll('[data-share]'), function (btn) {
+    btn.addEventListener('click', function () {
+      var n = btn.getAttribute('data-share'), set = KEYS[n];
+      var url = location.href.split('#')[0] + '#/study?fig=' + n + Object.keys(set).map(function (k) { return '&' + k + '=' + set[k].value; }).join('');
+      var say = $('sbx-say'), label = btn.textContent;
+      function done(msg) { btn.textContent = say.textContent = msg; setTimeout(function () { btn.textContent = label; }, 2500); }
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { done('Link copied'); }, fallback);
+      else fallback();
+      function fallback() { history.replaceState(null, '', url); done('Copy the link from the address bar'); }
+    });
+  });
+
   function drawAll() { updatePlane(); drawCalc(); }
   window.addEventListener('resize', drawAll);
   document.addEventListener('mathrix:theme', drawAll);
   // the Study Hub starts hidden; draw once it has a size
   if ('ResizeObserver' in window) new ResizeObserver(function () { if (pc.clientWidth) drawAll(); }).observe(pc);
   drawAll();
+  applyLink();
 })();
