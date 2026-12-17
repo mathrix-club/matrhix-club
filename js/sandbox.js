@@ -58,7 +58,7 @@
   var pc = $('plane-canvas');
   if (!pc) return;
   var inputs = { theta: $('pl-theta'), m: $('pl-mass'), muS: $('pl-mus'), muK: $('pl-muk') };
-  var pos = 0.35, vel = 0, raf = 0, last = 0;
+  var pos = 0.35, vel = 0, raf = 0, last = 0, quiz = false;   // quiz: practice mode hides the answer until Check
 
   function readPlane() {
     if (+inputs.muK.value > +inputs.muS.value) inputs.muK.value = inputs.muS.value;   // kinetic friction never exceeds static
@@ -85,12 +85,13 @@
     var b = 30, sPx = pos * R;
     var C = { x: T.x + d.x * sPx + n.x * b / 2, y: T.y + d.y * sPx + n.y * b / 2 };
     ctx.save(); ctx.translate(C.x, C.y); ctx.rotate(th);
-    ctx.fillStyle = s.sliding ? mech : css('--surface'); ctx.strokeStyle = ink;
+    ctx.fillStyle = s.sliding && !quiz ? mech : css('--surface'); ctx.strokeStyle = ink;
     ctx.fillRect(-b / 2, -b / 2, b, b); ctx.strokeRect(-b / 2, -b / 2, b, b);
     ctx.restore();
     // vectors, scaled so mg at the largest mass is about 110px
     var k = 110 / (10 * G);
     arrow(ctx, C.x, C.y, 0, s.W * k, ink, 'mg');
+    if (quiz) k = 0;
     arrow(ctx, C.x, C.y, d.x * s.along * k, d.y * s.along * k, mut, 'mg sinθ', true);
     arrow(ctx, C.x, C.y, -n.x * s.N * k, -n.y * s.N * k, mut, 'mg cosθ', true);
     arrow(ctx, C.x, C.y, n.x * s.N * k, n.y * s.N * k, math, 'N');
@@ -105,8 +106,9 @@
       el.style.setProperty('--fill', ((el.value - el.min) / (el.max - el.min) * 100) + '%');
     });
     var st = $('plane-status');
-    st.textContent = s.sliding ? 'Sliding: mg sinθ > μs N, a = ' + f2(s.a) + ' m/s²' : 'Static: f = mg sinθ ≤ μs N';
-    st.classList.toggle('is-sliding', s.sliding);
+    $('plane-read').style.display = quiz ? 'none' : '';
+    st.textContent = quiz ? 'Predict: does the block slip, and what is the friction force f?' : s.sliding ? 'Sliding: mg sinθ > μs N, a = ' + f2(s.a) + ' m/s²' : 'Static: f = mg sinθ ≤ μs N';
+    st.classList.toggle('is-sliding', s.sliding && !quiz);
     $('plane-read').innerHTML =
       '<div><dt>mg sinθ</dt><dd>' + f2(s.along) + ' N</dd></div>' +
       '<div><dt>N = mg cosθ</dt><dd>' + f2(s.N) + ' N</dd></div>' +
@@ -130,9 +132,36 @@
   function updatePlane() {
     var s = drawPlane();
     if (!s.sliding) { pos = 0.35; vel = 0; drawPlane(); }
-    if (s.sliding && !reduceMotion && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    if (s.sliding && !quiz && !reduceMotion && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
   }
-  Object.keys(inputs).forEach(function (key) { inputs[key].addEventListener('input', updatePlane); });
+  Object.keys(inputs).forEach(function (key) { inputs[key].addEventListener('input', function () { $('pl-quiz').hidden = true; updatePlane(); }); });
+
+  /* ---------- practice: a random ramp, predict, then check ---------- */
+  var slipBtns = [].slice.call(document.querySelectorAll('[data-slip]')), guess = $('pl-guess'), result = $('pl-result');
+  function pick(el, lo, hi) { var st = +el.step, n = Math.round((hi - lo) / st); el.value = lo + st * Math.floor(Math.random() * (n + 1)); }
+  function lock(on) { Object.keys(inputs).forEach(function (key) { inputs[key].disabled = on; }); }
+  $('pl-practice').addEventListener('click', function () {
+    pick(inputs.theta, 10, 45); pick(inputs.m, 1, 10); pick(inputs.muS, 0.2, 0.8); pick(inputs.muK, 0.1, +inputs.muS.value);
+    quiz = true; lock(true); pos = 0.35; vel = 0;
+    slipBtns.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    guess.value = ''; result.textContent = ''; $('pl-quiz').hidden = false;
+    updatePlane(); slipBtns[0].focus();
+  });
+  slipBtns.forEach(function (b) {
+    b.addEventListener('click', function () { slipBtns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); });
+  });
+  $('pl-check').addEventListener('click', function () {
+    var chosen = slipBtns.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0];
+    if (!quiz) return;
+    if (!chosen) { result.textContent = 'Pick "It slips" or "It stays" first.'; return; }
+    if (guess.value === '' || !isFinite(guess.value)) { result.textContent = 'Enter the friction force in newtons.'; return; }
+    var s = readPlane(), g = +guess.value;
+    var slipOk = (chosen.getAttribute('data-slip') === '1') === s.sliding, fOk = Math.abs(g - s.f) <= Math.max(0.05 * s.f, 0.1);
+    result.textContent = (slipOk ? 'Slip: right. ' : 'Slip: not this time. ') + (fOk ? 'Force: right. ' : 'Force: f = ' + f2(s.f) + ' N, you said ' + g + ' N. ') +
+      (s.sliding ? 'It slips because mg sinθ = ' + f2(s.along) + ' N is more than μs N = ' + f2(s.fMax) + ' N, so f = μk N.'
+        : 'It stays because mg sinθ = ' + f2(s.along) + ' N is not more than μs N = ' + f2(s.fMax) + ' N, so f = mg sinθ.');
+    quiz = false; lock(false); updatePlane();
+  });
 
   /* ---------- Fig. 2: x(t), v(t), a(t) ---------- */
   var cc = $('calc-canvas'), tIn = $('calc-t'), T0 = 0, T1 = 4.5;

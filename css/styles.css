@@ -982,3 +982,6 @@ html[data-theme] .interactive-hover-btn:focus-visible { background: var(--text);
 .hp-ctl { padding: 0 1rem 1rem; }
 .sbx-tools { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
 .sbx-tools button { min-block-size: 2.75rem; margin: 0; padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; }
+.sbx-quiz:not([hidden]) { display: grid; justify-items: start; gap: 0.8rem; margin-block-start: 0.4rem; }
+.sbx-quiz .seg-btn { white-space: nowrap; }
+.sbx-quiz .sbx-status { color: var(--text); }
