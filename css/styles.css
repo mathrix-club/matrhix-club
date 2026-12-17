@@ -670,18 +670,19 @@ html[data-theme] .interactive-hover-btn:focus-visible { background: var(--text);
 .lo-pin { padding: 1.75rem 0; }
 .lo-grade { font-size: clamp(3rem, 6vw, 5.5rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.04em; }
 .lo-pin .result-count { margin-block-start: 0.9rem; }
-.lo-row { --accent: var(--math); padding: 1.6rem 0; border-block-end: 1px solid var(--hairline); }
-.lo-tag { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-2); }
-.lo-tag b { margin-inline-end: 0.5rem; color: var(--accent); font-weight: 600; }
-.lo-title { margin-block-start: 0.4rem; font-size: clamp(1.4rem, 2.2vw, 1.9rem); font-weight: 700; letter-spacing: -0.03em; }
+.lo-list { display: grid; gap: 1rem; padding-block: 1.75rem; }
+.lo-row { --accent: var(--math); display: flex; flex-direction: column; padding: 1.25rem; border: 1px solid var(--hairline); border-block-start: 3px solid var(--accent); background: var(--surface); }
+.lo-tag { display: flex; align-items: center; gap: 0.6rem; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-2); }
+.lo-tag b { display: inline-grid; place-items: center; min-inline-size: 2.25rem; block-size: 1.6rem; padding-inline: 0.35rem; border: 1px solid var(--text); color: var(--text); font-weight: 600; }
+.lo-title { margin-block-start: 0.9rem; font-size: clamp(1.2rem, 1.6vw, 1.45rem); font-weight: 700; letter-spacing: -0.03em; }
 .lo-row.is-done .lo-title::after { content: ' \2713'; color: var(--ok); }
-.lo-text { margin-block-start: 0.4rem; max-inline-size: 44rem; font-size: 0.95rem; line-height: 1.6; color: var(--text-2); }
-.lo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-block-start: 1rem; }
+.lo-text { margin-block: 0.4rem 1.1rem; font-size: 0.95rem; line-height: 1.6; color: var(--text-2); }
+.lo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-block-start: auto; padding-block-start: 1.1rem; border-block-start: 1px dashed var(--hairline); }
+@media (min-width: 768px) { .lo-list { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1024px) {
   .lo-split { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
   .lo-pin { position: sticky; inset-block-start: calc(var(--header-h) + 4.5rem); align-self: start; padding-inline-end: 2rem; }
-  .lo-list { border-inline-start: 1px solid var(--hairline); }
-  .lo-row { padding-inline-start: 2rem; }
+  .lo-list { padding-inline-start: 2rem; border-inline-start: 1px solid var(--hairline); }
 }
 
 /* ===== View: Study workbench ===== */
