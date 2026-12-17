@@ -1,6 +1,6 @@
 /*
  * Home page motion and the subjects accordion.
- * Hero: scrolling down raises the ramp angle, slides the block, and resolves the weight F into its
+ * Hero: a 3D ramp you can drag or turn with the arrow keys. Scrolling down raises the ramp angle, slides the block, and resolves the weight F into its
  * components along (Fx = F sin theta) and across (Fy = F cos theta) the slope. GSAP ScrollTrigger ties it
  * to scroll position; with reduced motion, or without GSAP, the resolved frame is drawn once.
  * About: the paragraph lights up word by word as it scrolls through.
@@ -45,6 +45,17 @@
     ctx.restore();
   }
 
+  // view angles in degrees; drag or the arrow keys turn the model (yaw) and tip it towards you (pitch)
+  var view = { yaw: -28, pitch: 16 };
+
+  // orthographic projection: turn about the vertical axis, then tip about the horizontal one
+  function rot(v) {
+    var a = view.yaw * Math.PI / 180, b = view.pitch * Math.PI / 180;
+    var x = v[0] - 0.5, y = v[1], z = v[2];
+    var x1 = x * Math.cos(a) + z * Math.sin(a), z1 = -x * Math.sin(a) + z * Math.cos(a);
+    return [x1, y * Math.cos(b) - z1 * Math.sin(b), y * Math.sin(b) + z1 * Math.cos(b)];
+  }
+
   function draw() {
     if (!cv || !cv.clientWidth) return;
     var w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -52,41 +63,94 @@
     var ctx = cv.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
-    var p = state.p, ink = css('--text'), mut = css('--text-3');
+    var p = state.p, ink = css('--text'), mut = css('--text-3'), surf = css('--surface');
     var th = (8 + 24 * p) * Math.PI / 180;                       // 8 deg to 32 deg
-    var y0 = h - 36, x0 = w * 0.08;
-    var R = Math.min((w * 0.84) / Math.cos(th), (h - 80) / Math.sin(th));    // the ramp stays inside the frame
-    var T = { x: x0, y: y0 - R * Math.sin(th) }, P = { x: x0 + R * Math.cos(th), y: y0 };
-    var d = { x: Math.cos(th), y: Math.sin(th) }, n = { x: Math.sin(th), y: -Math.cos(th) };
+    var D = 0.4, Hm = Math.tan(32 * Math.PI / 180), H = Math.tan(th), z2 = D / 2;
 
-    ctx.strokeStyle = ink; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(0, y0 + 0.5); ctx.lineTo(w, y0 + 0.5); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(T.x, T.y); ctx.lineTo(P.x, P.y); ctx.stroke();
-    ctx.beginPath(); ctx.arc(P.x, P.y, 44, Math.PI, Math.PI + th); ctx.stroke();
-    ctx.fillStyle = ink; ctx.font = '12px "JetBrains Mono", monospace';
-    ctx.fillText('θ = ' + (th * 180 / Math.PI).toFixed(1) + '°', 16, 26);
-    badge(ctx, P.x - 64 * Math.cos(th / 2), P.y - 64 * Math.sin(th / 2), '4');
+    // fit the floor and the steepest wedge in the frame, so the scale stays put while the ramp rises
+    var fit = [[-0.1, 0, -0.34], [-0.1, 0, 0.34], [1.14, 0, -0.34], [1.14, 0, 0.34], [0, Hm, -z2], [0, Hm, z2]].map(rot);
+    var xs = fit.map(function (q) { return q[0]; }), ys = fit.map(function (q) { return q[1]; });
+    var minX = Math.min.apply(0, xs), maxX = Math.max.apply(0, xs), minY = Math.min.apply(0, ys), maxY = Math.max.apply(0, ys);
+    var top = 44, bot = 30, side = 28;
+    var k = Math.min((w - 2 * side) / (maxX - minX), (h - top - bot) / (maxY - minY));
+    var ox = side + ((w - 2 * side) - (maxX - minX) * k) / 2 - minX * k, oy = h - bot - ((h - top - bot) - (maxY - minY) * k) / 2 + minY * k;
+    function P2(v) { var r = rot(v); return { x: ox + r[0] * k, y: oy - r[1] * k, z: r[2] }; }
+    function poly(pts, fill) {
+      var q = pts.map(P2);
+      ctx.beginPath(); q.forEach(function (o, i) { if (i) ctx.lineTo(o.x, o.y); else ctx.moveTo(o.x, o.y); }); ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      ctx.stroke();
+    }
+    function faces(list) {   // far faces first
+      list.map(function (f) { return { f: f, z: f.reduce(function (t, v) { return t + rot(v)[2]; }, 0) / f.length }; })
+        .sort(function (a, b) { return a.z - b.z; })
+        .forEach(function (o) { poly(o.f, surf); });
+    }
 
-    var b = Math.max(22, Math.min(w, h) * 0.05), s = R * (0.15 + 0.4 * p);
-    var C = { x: T.x + d.x * s + n.x * b / 2, y: T.y + d.y * s + n.y * b / 2 };
-    ctx.save(); ctx.translate(C.x, C.y); ctx.rotate(th);
-    ctx.fillStyle = css('--surface'); ctx.fillRect(-b / 2, -b / 2, b, b);
-    ctx.strokeStyle = ink; ctx.strokeRect(-b / 2, -b / 2, b, b);
-    ctx.restore();
+    ctx.lineWidth = 1; ctx.lineJoin = 'round';
+    ctx.strokeStyle = mut; poly([[-0.1, 0, -0.34], [1.14, 0, -0.34], [1.14, 0, 0.34], [-0.1, 0, 0.34]]);
+    ctx.strokeStyle = ink;
+    faces([
+      [[0, 0, z2], [1, 0, z2], [0, H, z2]], [[0, 0, -z2], [1, 0, -z2], [0, H, -z2]],
+      [[0, 0, -z2], [0, 0, z2], [0, H, z2], [0, H, -z2]], [[0, H, -z2], [0, H, z2], [1, 0, z2], [1, 0, -z2]]
+    ]);
+
+    // the angle at the foot of the slope, on the front face
+    var arc = []; for (var i = 0; i <= 12; i++) { var a = th * i / 12; arc.push([1 - 0.12 * Math.cos(a), 0.12 * Math.sin(a), z2]); }
+    ctx.beginPath(); arc.map(P2).forEach(function (o, i) { if (i) ctx.lineTo(o.x, o.y); else ctx.moveTo(o.x, o.y); }); ctx.stroke();
+    var b4 = P2([1 - 0.22 * Math.cos(th / 2), 0.22 * Math.sin(th / 2), z2]);
+
+    // the block, a cube resting on the slope
+    var d = [Math.cos(th), -Math.sin(th), 0], n = [Math.sin(th), Math.cos(th), 0], bs = 0.08;
+    var sl = (0.15 + 0.4 * p) / Math.cos(th);
+    var C = [d[0] * sl + n[0] * bs / 2, H + d[1] * sl + n[1] * bs / 2, 0];
+    function at(u, v, t) { return [C[0] + (d[0] * u + n[0] * v) * bs / 2, C[1] + (d[1] * u + n[1] * v) * bs / 2, t * bs / 2]; }
+    faces([
+      [at(-1, -1, 1), at(1, -1, 1), at(1, 1, 1), at(-1, 1, 1)], [at(-1, -1, -1), at(1, -1, -1), at(1, 1, -1), at(-1, 1, -1)],
+      [at(-1, 1, -1), at(1, 1, -1), at(1, 1, 1), at(-1, 1, 1)], [at(-1, -1, -1), at(-1, 1, -1), at(-1, 1, 1), at(-1, -1, 1)],
+      [at(1, -1, -1), at(1, 1, -1), at(1, 1, 1), at(1, -1, 1)]
+    ]);
 
     // F resolves: the components grow out of the weight as p rises
-    var L = Math.max(24, Math.min(h * 0.26, 150, y0 - 28 - C.y)), q = Math.max(0, Math.min(1, (p - 0.1) / 0.6));
-    var F = { x: C.x, y: C.y + L };
-    var Fx = { x: C.x + d.x * L * Math.sin(th) * q, y: C.y + d.y * L * Math.sin(th) * q };
-    var Fy = { x: C.x - n.x * L * Math.cos(th) * q, y: C.y - n.y * L * Math.cos(th) * q };
+    var L = 0.24, q = Math.max(0, Math.min(1, (p - 0.1) / 0.6));
+    var c = P2(C), F = P2([C[0], C[1] - L, 0]);
+    var Fx = P2([C[0] + d[0] * L * Math.sin(th) * q, C[1] + d[1] * L * Math.sin(th) * q, 0]);
+    var Fy = P2([C[0] - n[0] * L * Math.cos(th) * q, C[1] - n[1] * L * Math.cos(th) * q, 0]);
     if (q > 0.02) {
-      ctx.save(); ctx.strokeStyle = mut; ctx.setLineDash([3, 4]); ctx.lineWidth = 1;
+      ctx.save(); ctx.strokeStyle = mut; ctx.setLineDash([3, 4]);
       ctx.beginPath(); ctx.moveTo(F.x, F.y); ctx.lineTo(Fx.x, Fx.y); ctx.moveTo(F.x, F.y); ctx.lineTo(Fy.x, Fy.y); ctx.stroke();
       ctx.restore();
-      arrow(ctx, C.x, C.y, Fx.x, Fx.y, css('--mech'), '2');
-      arrow(ctx, C.x, C.y, Fy.x, Fy.y, css('--math'), '3');
+      arrow(ctx, c.x, c.y, Fx.x, Fx.y, css('--mech'), '2');
+      arrow(ctx, c.x, c.y, Fy.x, Fy.y, css('--math'), '3');
     }
-    arrow(ctx, C.x, C.y, F.x, F.y, ink, '1');
+    arrow(ctx, c.x, c.y, F.x, F.y, ink, '1');
+    badge(ctx, b4.x, b4.y, '4');
+
+    ctx.fillStyle = ink; ctx.font = '12px "JetBrains Mono", monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText('θ = ' + (th * 180 / Math.PI).toFixed(1) + '°', 16, 26);
+    ctx.fillStyle = css('--text-2'); ctx.textAlign = 'right';
+    ctx.fillText('Drag to turn', w - 16, 26);
+  }
+
+  // turning: a mouse or pen drags both ways; touch only turns sideways, so a vertical swipe still scrolls the page
+  function turn(dy, dp) {
+    view.yaw = Math.max(-65, Math.min(15, view.yaw + dy));     // the slope face stays in view
+    view.pitch = Math.max(0, Math.min(40, view.pitch + dp));
+    draw();
+  }
+  if (cv) {
+    var drag = null;
+    cv.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, touch: e.pointerType === 'touch' }; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      turn((e.clientX - drag.x) * 0.4, drag.touch ? 0 : (e.clientY - drag.y) * 0.3);
+      drag.x = e.clientX; drag.y = e.clientY;
+    });
+    ['pointerup', 'pointercancel'].forEach(function (t) { cv.addEventListener(t, function () { drag = null; }); });
+    cv.addEventListener('keydown', function (e) {
+      var m = { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, 5], ArrowDown: [0, -5] }[e.key];
+      if (m) { e.preventDefault(); turn(m[0], m[1]); }
+    });
   }
 
   if (cv && hero) {

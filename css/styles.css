@@ -476,7 +476,9 @@ html[data-theme] .interactive-hover-btn:focus-visible { background: var(--text);
 .hp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-block-start: 2rem; }
 /* -- Spec sheet: the live inclined plane in a frame, numbered callouts under it */
 .hp-figure { border: 1px solid var(--hairline); background: var(--surface); }
-.hp-canvas { display: block; inline-size: 100%; aspect-ratio: 4 / 3; }
+.hp-canvas { display: block; inline-size: 100%; aspect-ratio: 4 / 3; cursor: grab; touch-action: pan-y; }
+.hp-canvas:active { cursor: grabbing; }
+.hp-canvas:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
 @media (min-width: 1024px) { .hp-canvas { aspect-ratio: 16 / 10; } }
 .hp-specs { display: grid; gap: 0.5rem 1.5rem; padding: 1rem; border-block-start: 1px solid var(--hairline); font-family: var(--mono); font-size: 12px; line-height: 1.5; color: var(--text-2); }
 .hp-specs li { display: flex; gap: 0.6rem; align-items: baseline; }
