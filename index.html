@@ -22,9 +22,10 @@
   </script>
   <link rel="icon" type="image/svg+xml" href="mark.svg">
 
-  <link rel="stylesheet" href="fonts/fonts.css?v=37">
+  <link rel="preload" href="fonts/CabinetGrotesk-Extrabold.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css?v=44">
 
-  <link rel="stylesheet" href="css/styles.css?v=37">
+  <link rel="stylesheet" href="css/styles.css?v=44">
 </head>
 <body class="font-body antialiased">
 
@@ -112,16 +113,28 @@
     <!-- ============ HOME ============ -->
     <section data-view="home" aria-labelledby="home-title">
       <div id="hero" class="hp">
-        <canvas id="hp-canvas" class="hp-canvas" aria-hidden="true"></canvas>
         <div class="hp-inner mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p class="hp-kicker"><span data-brand>MATHRIX</span> / <span data-tagline>Pro Learning Experience</span></p>
           <h1 id="home-title" class="hp-title font-display" tabindex="-1">Break every force into parts <span class="hp-inline" aria-hidden="true"><svg viewBox="0 0 64 28"><path d="M6 22 50 6"/><path d="M42 5.5 50 6l-5 6.5"/><path d="M6 22h44M50 22V6" stroke-dasharray="3 3"/></svg></span> you can solve.</h1>
+          <div class="hp-copy">
           <p class="hp-body">Concept notes, worked examples and practice worksheets for algebra, geometry, calculus basics, kinematics, statics and dynamics. Every topic has a folder you can open in one tap.</p>
           <div class="hp-actions">
             <a href="#/study" class="interactive-hover-btn interactive-hover-btn--solid">Open the Study Hub</a>
             <a href="#" class="interactive-hover-btn interactive-hover-btn--ghost" data-join target="_blank" rel="noopener noreferrer">Join the club<span class="sr-only"> (opens a form in a new tab)</span></a>
             <a href="#about" class="hero-link" id="about-link">About the club</a>
           </div>
+          </div>
+          <figure class="hp-figure">
+            <canvas id="hp-canvas" class="hp-canvas" tabindex="0" role="img" aria-label="A block on a ramp in 3D, with its weight split into parts along and across the slope. Drag it, or use the arrow keys, to turn it."></canvas>
+            <figcaption>
+              <ol class="hp-specs">
+                <li><b>1</b> F, the weight of the block</li>
+                <li><b>2</b> Fx = F sin&theta;, the part along the slope</li>
+                <li><b>3</b> Fy = F cos&theta;, the part across the slope</li>
+                <li><b>4</b> &theta;, the ramp angle, which rises as you scroll</li>
+              </ol>
+            </figcaption>
+          </figure>
         </div>
       </div>
 
@@ -132,6 +145,17 @@
 
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
+        <!-- Why MATHRIX: every line restates what the site already says -->
+        <section class="section-block mf" aria-labelledby="mf-title">
+          <h2 id="mf-title" class="section-title font-display">Why MATHRIX</h2>
+          <ol>
+            <li>Math and Mechanics, explained in clear steps.</li>
+            <li>Every topic has a folder you can open in one tap.</li>
+            <li>Videos for each grade that make the learning outcomes simpler.</li>
+          </ol>
+          <p class="mf-punch">Run by students, for Grade 10 and Grade 11.</p>
+        </section>
+
         <!-- About us -->
         <section id="about" class="section-block about" aria-labelledby="about-title">
           <div class="about-grid">
@@ -140,7 +164,7 @@
               <p class="about-lead font-display">We are The Mathrix Club.</p>
               <p class="about-text">We specialize in explaining complex Math and Mechanics topics for Grade 10 and Grade 11 students. We also create and publish educational videos to simplify learning outcomes.</p>
               <div class="mt-8 flex flex-wrap gap-3">
-                <a href="#/study" class="interactive-hover-btn interactive-hover-btn--solid">Explore the Study Hub</a>
+                <a href="#/study" class="interactive-hover-btn">Explore the Study Hub</a>
                 <a href="https://youtube.com/@themathrix" class="interactive-hover-btn" target="_blank" rel="noopener noreferrer">Watch our videos<span class="sr-only"> (opens in a new tab)</span></a>
               </div>
             </div>
@@ -463,10 +487,10 @@
 
   <script src="vendor/gsap-3.12.5.min.js"></script>
   <script src="vendor/ScrollTrigger-3.12.5.min.js"></script>
-  <script src="js/config.js?v=37"></script>
-  <script src="js/study-data.js?v=37"></script>
-  <script src="js/app.js?v=37"></script>
-  <script src="js/sandbox.js?v=37"></script>
-  <script src="js/home.js?v=37"></script>
+  <script src="js/config.js?v=44"></script>
+  <script src="js/study-data.js?v=44"></script>
+  <script src="js/app.js?v=44"></script>
+  <script src="js/sandbox.js?v=44"></script>
+  <script src="js/home.js?v=44"></script>
 </body>
 </html>
