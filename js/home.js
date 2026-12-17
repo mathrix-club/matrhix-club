@@ -17,7 +17,7 @@
 
   /* ---------- hero plane ---------- */
   var cv = document.getElementById('hp-canvas'), hero = document.getElementById('hero');
-  var state = { p: reduceMotion ? 1 : 0 };
+  var state = { p: reduceMotion ? 1 : 0, user: null, F: 50 };   // user: the angle a visitor set with the slider
 
   function arrow(ctx, x0, y0, x1, y1, color, label, dashed) {
     var dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy);
@@ -75,8 +75,8 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
     var p = state.p, ink = css('--text'), mut = css('--text-3'), surf = css('--surface');
-    var th = (8 + 24 * p) * Math.PI / 180;                       // 8 deg to 32 deg
-    var D = 0.4, Hm = Math.tan(32 * Math.PI / 180), H = Math.tan(th), z2 = D / 2;
+    var deg = state.user !== null ? state.user : 8 + 24 * p, th = deg * Math.PI / 180;   // scroll: 8 deg to 32 deg
+    var D = 0.4, Hm = Math.tan(Math.max(32, deg) * Math.PI / 180), H = Math.tan(th), z2 = D / 2;
 
     // fit the floor and the steepest wedge in the frame, so the scale stays put while the ramp rises
     var fit = [[-0.1, 0, -0.34], [-0.1, 0, 0.34], [1.14, 0, -0.34], [1.14, 0, 0.34], [0, Hm, -z2], [0, Hm, z2]].map(rot);
@@ -132,7 +132,7 @@
     ctx.save(); ctx.strokeStyle = mut; ctx.lineWidth = 1.2; pencil(ctx, pl, 1.6); ctx.restore();
 
     // F resolves: the components grow out of the weight as p rises
-    var L = 0.24, q = Math.max(0, Math.min(1, (p - 0.1) / 0.6));
+    var L = 0.09 + 0.003 * state.F, q = state.user !== null ? 1 : Math.max(0, Math.min(1, (p - 0.1) / 0.6));
     var c = P2(C), F = P2([C[0], C[1] - L, 0]);
     var Fx = P2([C[0] + d[0] * L * Math.sin(th) * q, C[1] + d[1] * L * Math.sin(th) * q, 0]);
     var Fy = P2([C[0] - n[0] * L * Math.cos(th) * q, C[1] - n[1] * L * Math.cos(th) * q, 0]);
@@ -151,6 +151,26 @@
     var tw = ctx.measureText('θ = 00.0°').width; ctx.strokeStyle = mut; pencil(ctx, [{ x: 14, y: 33 }, { x: 16 + tw * 0.5, y: 34 }, { x: 18 + tw, y: 32 }], 1.2);
     ctx.fillStyle = css('--text-2'); ctx.textAlign = 'right';
     ctx.fillText('Drag to turn', w - 16, 26);
+    readout(deg);
+  }
+
+  // the sliders under the ramp: angle and weight, with Fx and Fy worked out
+  var tIn = document.getElementById('hp-theta'), fIn = document.getElementById('hp-f'), readEl = document.getElementById('hp-read'), lastRead = '';
+  function fill(el) { el.style.setProperty('--fill', ((el.value - el.min) / (el.max - el.min) * 100) + '%'); }
+  function readout(deg) {
+    if (!tIn) return;
+    if (state.user === null) tIn.value = Math.round(deg);
+    var r = deg * Math.PI / 180, html = '<div><dt>Along the slope</dt><dd>' + (state.F * Math.sin(r)).toFixed(1) + ' N</dd></div>' +
+      '<div><dt>Across the slope</dt><dd>' + (state.F * Math.cos(r)).toFixed(1) + ' N</dd></div>';
+    if (html === lastRead) return;
+    lastRead = html; readEl.innerHTML = html;
+    document.getElementById('hp-theta-out').textContent = Math.round(deg) + '°';
+    document.getElementById('hp-f-out').textContent = state.F + ' N';
+    fill(tIn); fill(fIn);
+  }
+  if (tIn) {
+    tIn.addEventListener('input', function () { state.user = +tIn.value; draw(); });
+    fIn.addEventListener('input', function () { state.F = +fIn.value; draw(); });
   }
 
   // turning: a mouse or pen drags both ways; touch only turns sideways, so a vertical swipe still scrolls the page
