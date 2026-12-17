@@ -116,6 +116,16 @@ window.MATHRIX_CONFIG = {
     }
   ],
 
+  /*
+   * Clubs. MATHRIX is the only club today, and the site shows only what is listed here.
+   * To add a club later (for example Physics or Chemistry): copy the block below, give it
+   * its own id, name and subjects, add its topics to study-data.js with `subject` set to one
+   * of those subject ids, and add a matching subject button in index.html (data-subject).
+   */
+  clubs: [
+    { id: 'mathrix', name: SITE_BRAND_NAME, subjects: [{ id: 'math', label: 'Math' }, { id: 'mechanics', label: 'Mechanics' }] }
+  ],
+
   /* Leadership. `group` controls the section; `tone` is the avatar colour (cyan, mint or both). */
   /* `bio` and `email` are optional: leave them out and the card simply omits them. */
   team: [
