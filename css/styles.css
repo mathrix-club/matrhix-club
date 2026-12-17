@@ -952,3 +952,7 @@ html[data-theme] .interactive-hover-btn:focus-visible { background: var(--text);
 .privacy p { color: var(--text-2); line-height: 1.7; }
 .privacy h2 { margin-block-start: 2.5rem; }
 .privacy-date { font-family: var(--mono); font-size: 12px; }
+.mf ol { margin-block-start: 1.5rem; counter-reset: mf; }
+.mf li { display: flex; gap: 1rem; align-items: baseline; padding-block: 0.7rem; border-block-start: 1px solid var(--hairline); font-family: var(--display); font-size: clamp(1.3rem, 2.6vw, 2.1rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+.mf li::before { counter-increment: mf; content: "[ " counter(mf, decimal-leading-zero) " ]"; flex: none; font: 500 11px/1 var(--mono); letter-spacing: 0.1em; color: var(--text-2); }
+.mf-punch { margin-block-start: 1.5rem; padding-block-start: 1.5rem; border-block-start: 1px solid var(--text); font-family: var(--serif); font-style: italic; font-size: clamp(1.6rem, 3.4vw, 2.8rem); line-height: 1.1; }
