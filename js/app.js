@@ -204,6 +204,20 @@
     if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', moveDock);
   }
 
+  /* ---------- phones: the tab bar blob runs to the current page, leading edge first, like liquid ---------- */
+  var tabBlob = $('.tb-blob');
+  function moveTab() {
+    var a = tabBlob && $('.tabbar a[aria-current="page"]');
+    if (!tabBlob) return;
+    if (!a || !a.offsetWidth) { tabBlob.style.opacity = '0'; return; }
+    var bar = tabBlob.parentNode, l = a.offsetLeft, r = bar.clientWidth - l - a.offsetWidth;
+    var was = parseFloat(tabBlob.style.left);
+    tabBlob.className = 'tb-blob ' + (isNaN(was) || l >= was ? 'go-r' : 'go-l');
+    tabBlob.style.opacity = '1'; tabBlob.style.left = l + 'px'; tabBlob.style.right = r + 'px';
+  }
+  window.addEventListener('resize', moveTab);
+  document.addEventListener('mathrix:route', moveTab);
+
   /* ---------- cards: the edge lights up near the pointer (after Glow Card Grid by Chánh Đại, MIT) ---------- */
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     document.addEventListener('pointermove', function (e) {

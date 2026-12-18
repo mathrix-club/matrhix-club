@@ -1,6 +1,6 @@
 /*
  * Home: the hero ramp (drag, arrow keys, scroll or sliders turn and tilt it; F splits into
- * Fx = F sin theta and Fy = F cos theta), the About word reveal, the orbit ring and the subjects accordion.
+ * Fx = F sin theta and Fy = F cos theta) and the About word reveal.
  * Reduced motion, or no GSAP, draws one still frame.
  */
 (function () {
@@ -8,7 +8,6 @@
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var gsap = window.gsap, ST = window.ScrollTrigger;
-  var DATA = window.MATHRIX_STUDY || [];
   function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
@@ -215,60 +214,6 @@
       opacity: 1, stagger: 0.08, ease: 'none',
       scrollTrigger: { trigger: about, start: 'top 85%', end: 'bottom 50%', scrub: true }
     });
-  }
-
-  /* ---------- Subjects: horizontal accordion, one slice per topic ---------- */
-  var hacc = document.getElementById('hacc');
-  if (hacc) {
-    var topics = [], label = {};
-    ((window.MATHRIX_CONFIG || {}).clubs || []).forEach(function (c) { c.subjects.forEach(function (x) { label[x.id] = x.label; }); });
-    DATA.forEach(function (d) {
-      var t = topics.filter(function (x) { return x.topic === d.topic && x.subject === d.subject; })[0];
-      if (!t) { t = { topic: d.topic, subject: d.subject, los: [] }; topics.push(t); }
-      t.los.push(d);
-    });
-    // LO numbers match the Study Hub
-    function loNum(d) { return DATA.filter(function (x) { return x.grade === d.grade; }).indexOf(d) + 1; }
-    hacc.innerHTML = topics.map(function (t, i) {
-      return '<div class="hacc-slice' + (i === 0 ? ' is-open' : '') + '" role="listitem" data-subject="' + t.subject + '">' +
-        '<p class="hacc-label"><span>' + esc(label[t.subject] || t.subject) + '</span> ' + esc(t.topic) + '</p>' +
-        '<div class="hacc-body"><ul>' + t.los.map(function (d) {
-          return '<li><b>G' + d.grade + ' LO' + loNum(d) + '</b> ' + esc(d.title) + '</li>';
-        }).join('') + '</ul>' +
-        '<a class="interactive-hover-btn" href="#/study?subject=' + t.subject + '&amp;q=' + encodeURIComponent(t.topic) + '">Study ' + esc(t.topic) + '</a></div></div>';
-    }).join('');
-    function openSlice(el) {
-      if (!el) return;
-      Array.prototype.forEach.call(hacc.children, function (c) { c.classList.toggle('is-open', c === el); });
-    }
-    hacc.addEventListener('pointerover', function (e) { openSlice(e.target.closest('.hacc-slice')); });
-    hacc.addEventListener('focusin', function (e) { openSlice(e.target.closest('.hacc-slice')); });
-  }
-
-  // Orbit: turns with scroll, a mouse tilts it
-  var ring = document.getElementById('orb-ring');
-  if (ring && !reduceMotion) {
-    var stage = ring.parentNode, live = false, raf = 0;
-    var cur = { ry: -25, rx: 0 }, tgt = { ry: -25, rx: 0, px: 0 };
-    var tick = function () {
-      raf = 0;
-      var r = stage.getBoundingClientRect(), vh = window.innerHeight;
-      tgt.ry = -25 - Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height))) * 270 + tgt.px;
-      cur.ry += (tgt.ry - cur.ry) * 0.12; cur.rx += (tgt.rx - cur.rx) * 0.12;
-      ring.style.transform = 'rotateX(' + cur.rx.toFixed(2) + 'deg) rotateY(' + cur.ry.toFixed(2) + 'deg)';
-      if (live && (Math.abs(tgt.ry - cur.ry) > 0.05 || Math.abs(tgt.rx - cur.rx) > 0.05)) raf = requestAnimationFrame(tick);
-    };
-    var kick = function () { if (live && !raf) raf = requestAnimationFrame(tick); };
-    new IntersectionObserver(function (e) { live = e[0].isIntersecting; kick(); }).observe(stage);
-    window.addEventListener('scroll', kick, { passive: true });
-    stage.addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse') return;
-      var b = stage.getBoundingClientRect();
-      tgt.px = ((e.clientX - b.left) / b.width - 0.5) * 16;
-      tgt.rx = (0.5 - (e.clientY - b.top) / b.height) * 10;
-      kick();
-    });
-    stage.addEventListener('pointerleave', function () { tgt.px = 0; tgt.rx = 0; kick(); });
   }
 
   // views start hidden; refresh triggers once a view has laid out
