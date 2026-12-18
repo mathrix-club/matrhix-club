@@ -65,8 +65,8 @@
   var SUBJ = [
     { id: 'math', name: 'Math', href: '#/study?subject=math', text: 'Algebra, geometry and calculus basics, with a folder for every topic.' },
     { id: 'mechanics', name: 'Mechanics', href: '#/study?subject=mechanics', text: 'Kinematics, statics and dynamics, plus the ramp you can tilt yourself.' },
-    { id: 'physics', name: 'Physics', title: 'Still accelerating', text: 'Our physics club is gaining speed but hasn\u2019t arrived yet. Current velocity: almost there. Please don\u2019t stand in front of it.' },
-    { id: 'chemistry', name: 'Chemistry', title: 'Still in the flask', text: 'Our chemists are mixing something good. It needs a little more time to react. Please don\u2019t shake the page.' }
+    { id: 'physics', name: 'Physics', page: '#/physics', title: 'Still accelerating', text: 'Our physics club is gaining speed but hasn\u2019t arrived yet. Current velocity: almost there. Please don\u2019t stand in front of it.' },
+    { id: 'chemistry', name: 'Chemistry', page: '#/chemistry', title: 'Still in the flask', text: 'Our chemists are mixing something good. It needs a little more time to react. Please don\u2019t shake the page.' }
   ];
   var PL = [{ a: 96, sp: 0.55, r: 15, ph: 0.6 }, { a: 152, sp: 0.38, r: 19, ph: 2.6 }, { a: 208, sp: 0.27, r: 16, ph: 4.2 }, { a: 262, sp: 0.2, r: 16, ph: 1.4 }];
   var C = [300, 165], HOME = [20, 40, 560, 250];
@@ -108,7 +108,7 @@
     var t = document.createElement('b'); t.textContent = s.href ? s.name : s.name + ': ' + s.title;
     var d = document.createElement('span'); d.textContent = s.text;
     info.appendChild(t); info.appendChild(d);
-    if (s.href) { var a = document.createElement('a'); a.href = s.href; a.textContent = 'Open ' + s.name + ' in the Study Hub'; info.appendChild(a); }
+    var a = document.createElement('a'); a.href = s.href || s.page; a.textContent = s.href ? 'Open ' + s.name + ' in the Study Hub' : 'Visit the ' + s.name + ' page'; info.appendChild(a);
     if (still) frame(0);
   }
   document.getElementById('sol-back').addEventListener('click', function () {

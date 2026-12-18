@@ -97,13 +97,15 @@
   });
 
   /* ---------- router ---------- */
-  var VIEWS = ['home', 'study', 'team', 'contact', 'privacy'];
+  var VIEWS = ['home', 'study', 'team', 'contact', 'privacy', 'physics', 'chemistry'];
   var TITLES = {
     home: BRAND + ' | Math & Mechanics Club',
     study: 'Study Hub | ' + BRAND,
     team: 'Team and leadership | ' + BRAND,
     contact: 'Contact and socials | ' + BRAND,
-    privacy: 'Privacy | ' + BRAND
+    privacy: 'Privacy | ' + BRAND,
+    physics: 'Physics, coming soon | ' + BRAND,
+    chemistry: 'Chemistry, coming soon | ' + BRAND
   };
   var firstRoute = true;
 
@@ -132,7 +134,7 @@
     });
     document.title = TITLES[r.view];
     var sb = document.getElementById('sb-page');
-    if (sb) sb.textContent = { home: 'HOME', study: 'STUDY HUB', team: 'TEAM', contact: 'CONTACT', privacy: 'PRIVACY' }[r.view];
+    if (sb) sb.textContent = { home: 'HOME', study: 'STUDY HUB', team: 'TEAM', contact: 'CONTACT', privacy: 'PRIVACY', physics: 'PHYSICS', chemistry: 'CHEMISTRY' }[r.view];
     closeMenu();
     moveDock();
     closeWorkbench(false);
@@ -891,7 +893,7 @@
 
   /* ---------- search palette: / or Ctrl+K, or the search button in the header ---------- */
   var cmdk = $('#cmdk'), cmdkQ = $('#cmdk-q'), cmdkList = $('#cmdk-list'), cmdkItems = [], cmdkHits = [], cmdkAt = 0;
-  var PAGE_NAMES = { home: 'Home', study: 'Study Hub', team: 'Team and leadership', contact: 'Contact and socials', privacy: 'Privacy' };
+  var PAGE_NAMES = { home: 'Home', study: 'Study Hub', team: 'Team and leadership', contact: 'Contact and socials', privacy: 'Privacy', physics: 'Physics (coming soon)', chemistry: 'Chemistry (coming soon)' };
   function cmdkIndex() {
     var items = VIEWS.map(function (v) { return { label: PAGE_NAMES[v], meta: 'Page', href: '#/' + v }; });
     ['10', '11'].forEach(function (g) {

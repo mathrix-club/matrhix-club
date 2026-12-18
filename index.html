@@ -21,14 +21,14 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" type="image/svg+xml" href="mark.svg?v=61">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=61">
+  <link rel="icon" type="image/svg+xml" href="mark.svg?v=62">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=62">
 
   <link rel="preload" href="fonts/CabinetGrotesk-Extrabold.otf" as="font" type="font/otf" crossorigin>
-  <link rel="stylesheet" href="fonts/fonts.css?v=61">
+  <link rel="stylesheet" href="fonts/fonts.css?v=62">
 
-  <link rel="stylesheet" href="css/styles.css?v=61">
-  <link rel="stylesheet" href="css/home.css?v=61">
+  <link rel="stylesheet" href="css/styles.css?v=62">
+  <link rel="stylesheet" href="css/home.css?v=62">
 </head>
 <body class="font-body antialiased">
 
@@ -81,6 +81,8 @@
           <li><a class="nav-link" data-nav="study" href="#/study">Study Hub</a></li>
           <li><a class="nav-link" data-nav="team" href="#/team">Team</a></li>
           <li><a class="nav-link" data-nav="contact" href="#/contact">Contact</a></li>
+          <li class="nav-soon"><a class="nav-link" data-nav="physics" href="#/physics">Physics</a></li>
+          <li class="nav-soon"><a class="nav-link" data-nav="chemistry" href="#/chemistry">Chemistry</a></li>
         </ul>
       </nav>
 
@@ -106,6 +108,8 @@
         <li><a class="nav-link nav-link-block" data-nav="study" href="#/study">Study Hub</a></li>
         <li><a class="nav-link nav-link-block" data-nav="team" href="#/team">Team</a></li>
         <li><a class="nav-link nav-link-block" data-nav="contact" href="#/contact">Contact</a></li>
+        <li><a class="nav-link nav-link-block" data-nav="physics" href="#/physics">Physics (soon)</a></li>
+        <li><a class="nav-link nav-link-block" data-nav="chemistry" href="#/chemistry">Chemistry (soon)</a></li>
         <li><a class="nav-link nav-link-block nav-link-join" href="#" data-join target="_blank" rel="noopener noreferrer">Join the club<span class="sr-only"> (opens a form in a new tab)</span></a></li>
       </ul>
     </nav>
@@ -503,6 +507,44 @@
         </div>
       </div>
     </section>
+
+    <!-- ============ PHYSICS (coming soon) ============ -->
+    <section data-view="physics" aria-labelledby="physics-title" hidden>
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="soon">
+          <div>
+            <p class="page-kicker">Coming soon</p>
+            <h1 id="physics-title" class="page-title font-display" tabindex="-1">Physics Club</h1>
+            <p class="soon-big font-display">Still accelerating.</p>
+            <p class="page-lead">Our physics club is gaining speed but hasn&rsquo;t arrived yet. Current velocity: almost there. Please don&rsquo;t stand in front of it.</p>
+            <div class="soon-actions">
+              <a href="#/home" class="interactive-hover-btn interactive-hover-btn--solid">Back to the subjects</a>
+              <a href="#/contact" class="interactive-hover-btn interactive-hover-btn--ghost">Follow the club for news</a>
+            </div>
+          </div>
+          <svg class="soon-art soon-phys" viewBox="0 0 240 240" aria-hidden="true"><g class="soon-spin"><circle cx="190.0" cy="120.0" r="2"/><circle cx="192.0" cy="138.6" r="3"/><circle cx="159.5" cy="150.3" r="4"/><circle cx="120.8" cy="152.8" r="2"/><circle cx="78.1" cy="153.8" r="3"/><circle cx="50.599999999999994" cy="138.8" r="4"/><circle cx="44.0" cy="120.7" r="2"/><circle cx="57.6" cy="104.7" r="3"/><circle cx="75.9" cy="87.8" r="4"/><circle cx="117.4" cy="84.5" r="2"/><circle cx="154.7" cy="90.6" r="3"/><circle cx="193.6" cy="99.1" r="4"/></g><circle class="soon-core" cx="120" cy="120" r="26"/><path class="soon-arrow" d="M150 120h56M196 112l10 8-10 8"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CHEMISTRY (coming soon) ============ -->
+    <section data-view="chemistry" aria-labelledby="chemistry-title" hidden>
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="soon">
+          <div>
+            <p class="page-kicker">Coming soon</p>
+            <h1 id="chemistry-title" class="page-title font-display" tabindex="-1">Chemistry Club</h1>
+            <p class="soon-big font-display">Still in the flask.</p>
+            <p class="page-lead">Our chemists are mixing something good. It needs a little more time to react. Please don&rsquo;t shake the page.</p>
+            <div class="soon-actions">
+              <a href="#/home" class="interactive-hover-btn interactive-hover-btn--solid">Back to the subjects</a>
+              <a href="#/contact" class="interactive-hover-btn interactive-hover-btn--ghost">Follow the club for news</a>
+            </div>
+          </div>
+          <svg class="soon-art soon-chem" viewBox="0 0 240 240" aria-hidden="true"><path class="soon-liquid" d="M78 168 104 120h32l26 48c4 8-2 16-10 16H88c-8 0-14-8-10-16z"/><path class="soon-glass" d="M104 50v62L70 172c-6 12 2 24 16 24h68c14 0 22-12 16-24l-34-60V50M96 50h48"/><circle class="soon-bub" cx="114" cy="150" r="5"/><circle class="soon-bub" cx="128" cy="160" r="4" style="animation-delay:.8s"/><circle class="soon-bub" cx="120" cy="140" r="3" style="animation-delay:1.6s"/></svg>
+        </div>
+      </div>
+    </section>
   </main>
 
   <dialog class="cmdk" id="cmdk" aria-label="Search the site">
@@ -555,6 +597,8 @@
         <li><a class="foot-link" href="#/study">Study Hub</a></li>
         <li><a class="foot-link" href="#/team">Team</a></li>
         <li><a class="foot-link" href="#/contact">Contact</a></li>
+        <li><a class="foot-link" href="#/physics">Physics</a></li>
+        <li><a class="foot-link" href="#/chemistry">Chemistry</a></li>
         <li><a class="foot-link" href="#/privacy">Privacy</a></li>
       </ul>
     </div>
@@ -575,11 +619,11 @@
 
   <script src="vendor/gsap-3.12.5.min.js"></script>
   <script src="vendor/ScrollTrigger-3.12.5.min.js"></script>
-  <script src="js/config.js?v=61"></script>
-  <script src="js/study-data.js?v=61"></script>
-  <script src="js/app.js?v=61"></script>
-  <script src="js/sandbox.js?v=61"></script>
-  <script src="js/home.js?v=61"></script>
-  <script src="js/space.js?v=61"></script>
+  <script src="js/config.js?v=62"></script>
+  <script src="js/study-data.js?v=62"></script>
+  <script src="js/app.js?v=62"></script>
+  <script src="js/sandbox.js?v=62"></script>
+  <script src="js/home.js?v=62"></script>
+  <script src="js/space.js?v=62"></script>
 </body>
 </html>

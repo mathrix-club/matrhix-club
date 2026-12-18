@@ -1,4 +1,4 @@
-/* Home page only: hero construction lines, rising headline, subjects row, tilt button, solar system. Kept apart so styles.css stays inside its budget. */
+/* New-brand pieces: hero construction lines, rising headline, subjects row, tilt button, solar system, coming-soon pages. Kept apart so styles.css stays inside its budget. */
 .hp { position: relative; overflow: hidden; }
 .hp-inner { position: relative; z-index: 1; }
 .hp-lines { position: absolute; inset-block-start: 50%; inset-inline-end: -4%; z-index: 0; width: min(78vw, 1100px); height: auto; translate: 0 -50%; pointer-events: none; }
@@ -41,3 +41,21 @@
   .hp-lines .draw { stroke-dashoffset: 0; animation: none; }
   .hp-title.rise .w > span { animation: none; }
 }
+
+/* Physics and Chemistry: coming-soon pages */
+@media (max-width: 1099px) { .nav-soon { display: none; } }
+.soon { display: grid; gap: 2rem; align-items: center; padding-block: clamp(2.5rem, 8vh, 6rem); }
+@media (min-width: 900px) { .soon { grid-template-columns: 7fr 5fr; } }
+.soon-big { margin: 0.5rem 0 0; font-size: clamp(1.6rem, 3.4vw, 2.6rem); font-weight: 700; color: var(--math); letter-spacing: -0.02em; }
+.soon-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block-start: 2rem; }
+.soon-art { width: min(100%, 22rem); justify-self: center; overflow: visible; }
+.soon-phys circle { fill: var(--text-3); }
+.soon-phys .soon-core { fill: none; stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 5; }
+.soon-arrow { fill: none; stroke: var(--signal); stroke-width: 2.5; }
+.soon-spin { transform-origin: 120px 120px; animation: soon-spin 18s linear infinite; }
+@keyframes soon-spin { to { transform: rotate(360deg); } }
+.soon-glass { fill: none; stroke: var(--text); stroke-width: 2.5; stroke-linejoin: round; }
+.soon-liquid { fill: rgb(var(--fg-rgb) / 0.08); }
+.soon-bub { fill: var(--signal); animation: soon-bub 2.4s ease-in infinite; }
+@keyframes soon-bub { 0% { opacity: 0; transform: translateY(0); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-90px); } }
+@media (prefers-reduced-motion: reduce) { .soon-spin, .soon-bub { animation: none; } }
