@@ -872,7 +872,7 @@
   renderTeam();
   renderContact();
   syncStudyUI();
-  /* ---------- click feedback: buttons, tabs and nav links dip a little and a ripple spreads from the pointer ---------- */
+  /* ---------- click feedback: buttons, tabs and nav links wobble like liquid and a ripple spreads from the pointer ---------- */
   var PRESSABLE = '.interactive-hover-btn, .btn, .nav-link, .nav-join, .tab, .seg-btn, .pl-btn, .theme-opt, .wb-tab, .wb-play, .bento-done, .social';
   if (!reduceMotion && Element.prototype.animate) {
     document.addEventListener('pointerdown', function (e) {
@@ -887,7 +887,7 @@
       clip.appendChild(dot); el.appendChild(clip);
       dot.animate([{ transform: 'scale(0)', opacity: 0.3 }, { transform: 'scale(1)', opacity: 0 }], { duration: 560, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' })
         .onfinish = function () { clip.remove(); };
-      el.animate([{ transform: 'scale(1)' }, { transform: 'scale(0.96)', offset: 0.35 }, { transform: 'scale(1)' }], { duration: 280, easing: 'ease-out' });
+      el.animate([{ scale: '1' }, { scale: '1.06 0.9', offset: 0.3 }, { scale: '0.97 1.04', offset: 0.65 }, { scale: '1' }], { duration: 520, easing: 'ease-out' });   // a liquid wobble
     }, { passive: true });
   }
 
@@ -953,6 +953,12 @@
     if ((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); cmdkOpen(); }
   });
 
+  // the liquid metal rims flow only while a button is on screen
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var lmIO = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('lm-on', e.isIntersecting); }); });
+    var lmScan = function () { $$('.interactive-hover-btn, .btn').forEach(function (b) { if (!b.lmSeen) { b.lmSeen = 1; lmIO.observe(b); } }); };
+    document.addEventListener('mathrix:route', lmScan);
+  }
   window.addEventListener('hashchange', route);
   route();
 
