@@ -202,6 +202,21 @@
     if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', moveDock);
   }
 
+  /* ---------- cards: the edge lights up near the pointer (after Glow Card Grid by Chánh Đại, MIT) ---------- */
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.addEventListener('pointermove', function (e) {
+      var c = e.target.closest && e.target.closest('.glass, .lo-row');
+      if (!c) return;
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+    document.addEventListener('pointerout', function (e) {
+      var c = e.target.closest && e.target.closest('.glass, .lo-row');
+      if (c && !c.contains(e.relatedTarget)) { c.style.removeProperty('--mx'); c.style.removeProperty('--my'); }
+    });
+  }
+
   /* ---------- Study Hub: bento folders ---------- */
   var PLAYLISTS = CFG.playlists || [];
   var FORMULAS = window.MATHRIX_FORMULAS || {};
