@@ -49,9 +49,9 @@
     el.hidden = !t;
   });
 
-  /* ---------- palette: Nordic Study (default), Carbon Pro, Editorial Paper ---------- */
-  var THEMES = ['focus', 'black', 'light'];
-  var THEME_COLOR = { focus: '#11161d', black: '#09090b', light: '#f5f4f0' };
+  /* ---------- light and dark (Paper and signal) ---------- */
+  var THEMES = ['light', 'black'];
+  var THEME_COLOR = { black: '#0e1116', light: '#f5f3ee' };
   var themeEl = $('#theme-switch');
   var themeOpts = $$('.theme-opt', themeEl);
   var themeTimer = 0;
