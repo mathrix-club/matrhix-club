@@ -36,6 +36,8 @@ for (const f of walk('.').filter(f => /\.(html|css|js|mjs|json|ya?ml|md|svg|txt)
 const kb = f => fs.statSync(path.join(root, f)).size / 1024;
 check(kb('css/styles.css') < 80, `css/styles.css is ${kb('css/styles.css').toFixed(1)} KB (budget 80 KB)`);
 check(kb('js/home.js') < 15, `js/home.js (hero) is ${kb('js/home.js').toFixed(1)} KB (budget 15 KB)`);
+check(kb('css/home.css') < 6, `css/home.css is ${kb('css/home.css').toFixed(1)} KB (budget 6 KB)`);
+check(kb('js/space.js') < 12, `js/space.js is ${kb('js/space.js').toFixed(1)} KB (budget 12 KB)`);
 
 // 4. sandbox physics self-checks (the pure functions between the two markers in js/sandbox.js)
 const src = read('js/sandbox.js'); const physics = src.slice(src.indexOf('/* ---------- physics'), src.indexOf('/* ---------- canvas helper'));

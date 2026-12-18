@@ -21,13 +21,14 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" type="image/svg+xml" href="mark.svg?v=59">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=59">
+  <link rel="icon" type="image/svg+xml" href="mark.svg?v=60">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=60">
 
   <link rel="preload" href="fonts/CabinetGrotesk-Extrabold.otf" as="font" type="font/otf" crossorigin>
-  <link rel="stylesheet" href="fonts/fonts.css?v=59">
+  <link rel="stylesheet" href="fonts/fonts.css?v=60">
 
-  <link rel="stylesheet" href="css/styles.css?v=59">
+  <link rel="stylesheet" href="css/styles.css?v=60">
+  <link rel="stylesheet" href="css/home.css?v=60">
 </head>
 <body class="font-body antialiased">
 
@@ -118,6 +119,25 @@
         <div class="hp-inner mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p class="hp-kicker"><span data-brand>MATHRIX</span> / <span data-tagline>Pro Learning Experience</span></p>
           <h1 id="home-title" class="hp-title font-display" tabindex="-1">Break every force into parts <span class="hp-inline" aria-hidden="true"><svg viewBox="0 0 64 28"><path d="M6 22 50 6"/><path d="M42 5.5 50 6l-5 6.5"/><path d="M6 22h44M50 22V6" stroke-dasharray="3 3"/></svg></span> you can solve.</h1>
+          <script>
+            /* split the headline into words that rise in one by one (skipped for reduced motion) */
+            (function (h) {
+              if (!h || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+              var n = 0;
+              [].slice.call(h.childNodes).forEach(function (t) {
+                if (t.nodeType !== 3) return;
+                var f = document.createDocumentFragment();
+                t.textContent.split(/(\s+)/).forEach(function (w) {
+                  if (!w) return;
+                  if (/^\s+$/.test(w)) { f.appendChild(document.createTextNode(w)); return; }
+                  var o = document.createElement('span'), i = document.createElement('span');
+                  o.className = 'w'; i.textContent = w; i.style.setProperty('--i', n++); o.appendChild(i); f.appendChild(o);
+                });
+                h.replaceChild(f, t);
+              });
+              h.classList.add('rise');
+            })(document.getElementById('home-title'));
+          </script>
           <div class="hp-copy">
           <p class="hp-body">Concept notes, worked examples and practice worksheets for algebra, geometry, calculus basics, kinematics, statics and dynamics. Every topic has a folder you can open in one tap.</p>
           <div class="hp-actions">
@@ -125,6 +145,14 @@
             <a href="#" class="interactive-hover-btn interactive-hover-btn--ghost" data-join target="_blank" rel="noopener noreferrer">Join the club<span class="sr-only"> (opens a form in a new tab)</span></a>
             <a href="#about" class="hero-link" id="about-link">About the club</a>
           </div>
+          <ul class="hp-subj" aria-label="Topics">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg>Algebra</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 12 5l8 14z"/></svg>Geometry</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c4 0 4-12 8-12s4 12 8 12"/></svg>Calculus basics</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16h13M13 12l4 4-4 4M4 8h6"/></svg>Kinematics</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 20l5-12 5 12"/></svg>Statics</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="m12 12 4-3"/></svg>Dynamics</li>
+          </ul>
           </div>
           <figure class="hp-figure">
             <canvas id="hp-canvas" class="hp-canvas" tabindex="0" role="img" aria-label="A block on a ramp in 3D, with its weight split into parts along and across the slope. Drag it, or use the arrow keys, to turn it."></canvas>
@@ -153,6 +181,22 @@
       </div></div>
 
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <!-- Solar system: the club logo is the sun and each subject is a planet (drawn by js/space.js) -->
+        <section class="section-block sol" aria-labelledby="sol-title">
+          <div class="sol-head">
+            <h2 id="sol-title" class="section-title font-display">Pick a subject</h2>
+            <p class="section-lead">Each subject is a planet around the club. Tap one to fly in.</p>
+          </div>
+          <div class="sol-stage" id="sol-stage">
+            <svg id="sol" viewBox="20 40 560 250" role="group" aria-label="Solar system with one planet for each subject"></svg>
+            <button type="button" class="sol-back interactive-hover-btn interactive-hover-btn--ghost" id="sol-back">Back to all subjects</button>
+          </div>
+          <div>
+            <div class="sol-info" id="sol-info" aria-live="polite"><b>Pick a planet</b><span>Math and Mechanics are ready to visit. Physics and Chemistry are still forming.</span></div>
+            <ul class="sol-pick" id="sol-pick" aria-label="Subjects"></ul>
+          </div>
+        </section>
 
         <!-- Orbit: four formulas on a ring that turns as you scroll. Heading is a placeholder for the club to reword. -->
         <section class="section-block orb" aria-labelledby="orb-title">
@@ -531,10 +575,11 @@
 
   <script src="vendor/gsap-3.12.5.min.js"></script>
   <script src="vendor/ScrollTrigger-3.12.5.min.js"></script>
-  <script src="js/config.js?v=59"></script>
-  <script src="js/study-data.js?v=59"></script>
-  <script src="js/app.js?v=59"></script>
-  <script src="js/sandbox.js?v=59"></script>
-  <script src="js/home.js?v=59"></script>
+  <script src="js/config.js?v=60"></script>
+  <script src="js/study-data.js?v=60"></script>
+  <script src="js/app.js?v=60"></script>
+  <script src="js/sandbox.js?v=60"></script>
+  <script src="js/home.js?v=60"></script>
+  <script src="js/space.js?v=60"></script>
 </body>
 </html>

@@ -1,0 +1,43 @@
+/* Home page only: hero construction lines, rising headline, subjects row, tilt button, solar system. Kept apart so styles.css stays inside its budget. */
+.hp { position: relative; overflow: hidden; }
+.hp-inner { position: relative; z-index: 1; }
+.hp-lines { position: absolute; inset-block-start: 50%; inset-inline-end: -4%; z-index: 0; width: min(78vw, 1100px); height: auto; translate: 0 -50%; pointer-events: none; }
+.hp-lines g { transition: transform 0.2s linear; }
+.hp-lines path, .hp-lines line, .hp-lines rect { fill: none; stroke: rgb(var(--fg-rgb) / 0.13); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.hp-lines .diag { stroke-dasharray: 4 6; }
+.hp-lines .draw { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: hp-draw 1.8s cubic-bezier(0.65, 0, 0.35, 1) forwards; animation-delay: var(--d, 0s); }
+@keyframes hp-draw { to { stroke-dashoffset: 0; } }
+.hp-title.rise .w { display: inline-block; overflow: hidden; vertical-align: top; padding-block-end: 0.1em; margin-block-end: -0.1em; }
+.hp-title.rise .w > span { display: inline-block; animation: hp-rise 0.8s cubic-bezier(0.2, 1.1, 0.4, 1) both; animation-delay: calc(var(--i) * 60ms + 80ms); }
+@keyframes hp-rise { from { transform: translateY(105%); opacity: 0; } }
+.hp-subj { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 1.6rem 0 0; padding: 0; list-style: none; color: var(--text-3); font-size: 0.88rem; }
+.hp-subj li { display: flex; align-items: center; gap: 0.45rem; }
+.hp-subj svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.hp-tilt { position: absolute; z-index: 2; inset-block-start: 0.5rem; inset-inline-end: 1rem; min-block-size: 2.75rem; padding: 0 0.25rem; border: 0; background: none; color: var(--text-2); font: inherit; font-size: 0.9rem; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+/* Solar system: the club logo is the sun, each subject a planet */
+.sol { display: grid; gap: 1.5rem; }
+@media (min-width: 900px) { .sol { grid-template-columns: 7fr 5fr; align-items: center; column-gap: 3rem; } .sol-head { grid-column: 1 / -1; } }
+.sol-stage { position: relative; touch-action: pan-y; }
+.sol-stage svg { display: block; width: 100%; height: auto; }
+.sol .orb-path { fill: none; stroke: rgb(var(--fg-rgb) / 0.2); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.sol .orb-path.soon { stroke-dasharray: 3 5; }
+.sol-pl { cursor: pointer; outline: none; }
+.sol-pl text { font: 600 14px var(--sans); fill: var(--text); }
+.sol-pl text.s { font-weight: 500; font-size: 12px; fill: var(--text-3); }
+.sol-pl .ring { fill: none; stroke: var(--signal); stroke-width: 1.5; opacity: 0; transition: opacity 0.2s; }
+.sol-pl:hover .ring, .sol-pl:focus-visible .ring { opacity: 1; }
+.sol .dust { fill: var(--text-3); }
+.sol-back { position: absolute; inset-block-start: 0.5rem; inset-inline-start: 0.5rem; }
+.sol-stage:not(.zoomed) .sol-back { display: none; }
+.sol-info { min-block-size: 7rem; padding: 1.1rem 1.25rem; border: 1px solid rgb(var(--fg-rgb) / 0.16); background: var(--surface); }
+.sol-info b { display: block; font-size: 1.1rem; }
+.sol-info span { display: block; margin-block-start: 0.35rem; color: var(--text-2); }
+.sol-info a { display: inline-block; margin-block-start: 0.6rem; color: var(--text); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.sol-pick { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.sol-pick button { min-block-size: 2.75rem; padding: 0 1rem; border: 1px solid rgb(var(--fg-rgb) / 0.2); border-radius: 999px !important; background: none; color: var(--text); font: 500 0.9rem var(--sans); cursor: pointer; }
+.sol-pick button[aria-pressed='true'] { background: var(--text); border-color: var(--text); color: rgb(var(--bg-rgb)); }
+@media (prefers-reduced-motion: reduce) {
+  .hp-lines .draw { stroke-dashoffset: 0; animation: none; }
+  .hp-title.rise .w > span { animation: none; }
+}
