@@ -851,7 +851,7 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .dock, [data-theme='black'] .dock { background: var(--surface); }
 }
-.hub-bento, .hp-figure, .lo-row { border-radius: 20px; overflow: hidden; }
+.hub-bento, .hp-figure, .orb-card, .lo-row { border-radius: 20px; overflow: hidden; }
 /* Liquid metal buttons (after Liquid Metal Button by johuniq, MIT): a chrome rim that keeps flowing */
 @property --lm { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 @keyframes lm { to { --lm: 360deg; } }
@@ -875,4 +875,35 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
   .tb-blob { position: absolute; inset-block: 5px; left: 5px; right: 80%; border-radius: 999px; background: var(--text); opacity: 0; }
   .tb-blob.go-r { transition: right .32s var(--ease-out), left .6s .05s var(--ease-out), opacity .2s; }
   .tb-blob.go-l { transition: left .32s var(--ease-out), right .6s .05s var(--ease-out), opacity .2s; }
+}
+.continue { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0.15rem 1rem; inline-size: 100%; max-inline-size: 34rem; margin-block-end: 1.5rem; padding: 1rem 1.25rem; text-align: start; cursor: pointer; }
+.continue-k { grid-column: 1 / -1; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-2); }
+.continue b { font-size: 1.35rem; letter-spacing: -0.02em; }
+.continue small { color: var(--text-2); }
+.continue::before { content: '\2192'; position: absolute; inset-inline-end: 1.25rem; inset-block-start: 1rem; }
+.wb-stage iframe { position: absolute; inset: 0; z-index: 2; inline-size: 100%; block-size: 100%; border: 0; }
+.story { margin-block: 4rem; max-inline-size: 48rem; }
+.story-list { position: relative; display: grid; gap: 2rem; padding-inline-start: 1.75rem; border-inline-start: 1px solid var(--hairline-strong); }
+.story-list li { position: relative; }
+.story-list li::before { content: ''; position: absolute; inset-inline-start: calc(-1.75rem - 5px); inset-block-start: 0.35rem; inline-size: 9px; block-size: 9px; border-radius: 50%; background: var(--signal); }
+.story-date { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-2); }
+.story-list h3 { margin-block-start: 0.3rem; font-size: 1.3rem; font-weight: 600; }
+.story-list p + h3 + p, .story-list h3 + p { margin-block-start: 0.3rem; color: var(--text-2); }
+.site-footer { overflow: hidden; }
+.foot-word { margin: 0 0 -0.12em; text-align: center; font-size: clamp(4.5rem, 21vw, 17rem); font-weight: 800; line-height: 0.8; letter-spacing: -0.05em; text-transform: none; color: transparent; background: linear-gradient(rgb(var(--fg-rgb) / 0.16), rgb(var(--fg-rgb) / 0)); -webkit-background-clip: text; background-clip: text; user-select: none; }
+.marquee:is(:hover, :active) .marquee-track { animation-play-state: paused; }
+.orb { --w: min(16rem, 62vw); }
+.orb-kicker { margin-block-end: 0.8rem; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-2); }
+.orb-stage { overflow: hidden; perspective: 1400px; padding-block: 3.5rem; }
+.orb-ring { position: relative; width: var(--w); height: calc(var(--w) * 1.2); margin: 0 auto; transform-style: preserve-3d; transform: rotateY(-25deg); }
+.orb-card { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 0.7rem; padding: 1.4rem; border: 1px solid var(--hairline-strong); background: var(--surface); backface-visibility: hidden; transform: rotateY(calc(var(--i) * 90deg)) translateZ(calc(var(--w) / 2 + 1.25rem)); }
+.orb-tag { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mech); }
+.orb-tag--math { color: var(--math); }
+.orb-card h3 { font-size: clamp(1.25rem, 2vw, 1.6rem); line-height: 1.15; }
+.orb-f { margin-block-start: auto; font-family: var(--serif); font-size: clamp(1.35rem, 2.4vw, 1.9rem); font-style: italic; }
+.orb-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+@media (prefers-reduced-motion: reduce) {
+  .orb-stage { perspective: none; padding-block: 2rem; }
+  .orb-ring { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; width: auto; height: auto; transform: none; }
+  .orb-card { position: static; min-block-size: 15rem; transform: none; }
 }

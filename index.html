@@ -26,15 +26,15 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" type="image/svg+xml" href="mark.svg?v=63">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=63">
-  <link rel="manifest" href="manifest.webmanifest?v=63">
+  <link rel="icon" type="image/svg+xml" href="mark.svg?v=64">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=64">
+  <link rel="manifest" href="manifest.webmanifest?v=64">
 
   <link rel="preload" href="fonts/CabinetGrotesk-Extrabold.otf" as="font" type="font/otf" crossorigin>
-  <link rel="stylesheet" href="fonts/fonts.css?v=63">
+  <link rel="stylesheet" href="fonts/fonts.css?v=64">
 
-  <link rel="stylesheet" href="css/styles.css?v=63">
-  <link rel="stylesheet" href="css/home.css?v=63">
+  <link rel="stylesheet" href="css/styles.css?v=64">
+  <link rel="stylesheet" href="css/home.css?v=64">
 </head>
 <body class="font-body antialiased">
 
@@ -266,6 +266,7 @@
           <h1 id="study-title" class="page-title font-display" tabindex="-1">Study Hub</h1>
           <p class="page-lead">Every topic for Grade 10 and Grade 11 is a folder. Open one to get its playlist, key formulas, notes and worksheets side by side.</p>
         </header>
+        <button type="button" class="continue glass" id="continue" aria-haspopup="dialog" hidden><span class="continue-k">Continue where you left off</span><b class="font-display"></b><small></small></button>
       </div>
 
       <!-- Sticky filter bar -->
@@ -347,6 +348,24 @@
           </div>
           <div id="bento" class="lo-list" role="list" aria-label="Grade 10 learning outcomes"></div>
         </div>
+
+        <!-- Orbit: four formulas on a ring that turns as you scroll (moved here from the home page) -->
+        <section class="section-block orb" aria-labelledby="orb-title">
+          <p class="orb-kicker">Math &amp; Mechanics collective</p>
+          <h2 id="orb-title" class="section-title font-display">Four formulas to start with</h2>
+          <div class="orb-stage">
+            <ul class="orb-ring" id="orb-ring">
+              <li class="orb-card" style="--i:0"><p class="orb-tag">01 &middot; Mechanics</p><h3 class="font-display">Projectile &amp; Trajectory</h3><p class="orb-f">R = (v<sub>0</sub><sup>2</sup> sin 2&theta;) / g</p></li>
+              <li class="orb-card" style="--i:1"><p class="orb-tag">02 &middot; Equilibrium</p><h3 class="font-display">Statics &amp; Force Vectors</h3><p class="orb-f">&Sigma;F = 0 &middot; &Sigma;&tau; = 0</p></li>
+              <li class="orb-card" style="--i:2"><p class="orb-tag orb-tag--math">03 &middot; Calculus</p><h3 class="font-display">Rates &amp; Accumulation</h3><p class="orb-f">v(t) = dx/dt</p></li>
+              <li class="orb-card" style="--i:3"><p class="orb-tag">04 &middot; Dynamics</p><h3 class="font-display">Harmonic &amp; Circular Motion</h3><p class="orb-f">a<sub>n</sub> = v<sup>2</sup> / r = &omega;<sup>2</sup>r</p></li>
+            </ul>
+          </div>
+          <div class="orb-cta">
+            <a href="#/study?subject=math" class="interactive-hover-btn">Show Math topics</a>
+            <a href="#/study?subject=mechanics" class="interactive-hover-btn">Show Mechanics topics</a>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -358,6 +377,10 @@
           <p class="page-lead">The students who run <span data-brand>MATHRIX</span>. Message the right person and you will get a faster answer.</p>
         </header>
         <div id="team-groups" class="flex flex-col gap-14"></div>
+        <section class="story" id="story" aria-labelledby="story-title" hidden>
+          <h2 id="story-title" class="block-title font-display">Club story</h2>
+          <ol class="story-list" id="story-list"></ol>
+        </section>
       </div>
     </section>
 
@@ -458,6 +481,7 @@
             </form>
           </div>
         </div>
+
       </div>
     </section>
 
@@ -472,7 +496,7 @@
           <p class="privacy-date">Last updated 15 December 2026.</p>
 
           <h2 class="block-title font-display">What the site keeps</h2>
-          <p>There are no accounts, no analytics and no tracking cookies. Your browser saves two settings for this site on your own device: the colour theme you picked and the learning outcomes you ticked in the Study Hub. They are never sent anywhere. Your browser also keeps a copy of this site's own pages and files, so the Study Hub opens without a connection. Clearing this site's data in your browser removes all of this.</p>
+          <p>There are no accounts, no analytics and no tracking cookies. Your browser saves three settings for this site on your own device: the colour theme you picked, the learning outcomes you ticked in the Study Hub and the last topic you opened there. They are never sent anywhere. Your browser also keeps a copy of this site's own pages and files, so the Study Hub opens without a connection. Clearing this site's data in your browser removes all of this.</p>
 
           <h2 class="block-title font-display">The contact form</h2>
           <p>The site does not send the form to a server. When you press Send, your browser opens WhatsApp with your name, grade, email and message written out, addressed to a club member. Nothing goes until you press send in WhatsApp, and WhatsApp handles the message under its own privacy policy. The club member uses your email only to reply to you.</p>
@@ -481,7 +505,7 @@
           <p>The Join buttons open a Google Form. What you enter there goes to Google and to the club, under Google's own privacy policy.</p>
 
           <h2 class="block-title font-display">Other services</h2>
-          <p>Like any website, loading this one shares your IP address with the services that deliver it: GitHub Pages hosts the site. The fonts, the styles and the animation library are served from this site too. YouTube, Google Drive, WhatsApp and the social links are only contacted when you open them. The YouTube numbers on the Contact page are fetched by the club, not by your browser.</p>
+          <p>Like any website, loading this one shares your IP address with the services that deliver it: GitHub Pages hosts the site. The fonts, the styles and the animation library are served from this site too. YouTube, Google Drive, WhatsApp and the social links are only contacted when you open them. A playlist plays inside the Study Hub only after you press Play, from YouTube&rsquo;s privacy-enhanced player (youtube-nocookie.com). The YouTube numbers on the Contact page are fetched by the club, not by your browser.</p>
 
           <h2 class="block-title font-display">Questions</h2>
           <p>To ask about your data or to have a message deleted, contact a club member on the <a href="#/contact">Contact page</a>.</p>
@@ -583,6 +607,7 @@
         <li><a class="foot-link" href="#/privacy">Privacy</a></li>
       </ul>
     </div>
+    <p class="foot-word font-display" aria-hidden="true" data-brand>MATHRIX</p>
   </footer>
 
   <!-- Phones: bottom tab bar; the blob stretches like liquid to the tab you pick (after Crest Liquid Tab Bar by Code And Chill, MIT) -->
@@ -610,11 +635,11 @@
 
   <script src="vendor/gsap-3.12.5.min.js"></script>
   <script src="vendor/ScrollTrigger-3.12.5.min.js"></script>
-  <script src="js/config.js?v=63"></script>
-  <script src="js/study-data.js?v=63"></script>
-  <script src="js/app.js?v=63"></script>
-  <script src="js/sandbox.js?v=63"></script>
-  <script src="js/home.js?v=63"></script>
-  <script src="js/space.js?v=63"></script>
+  <script src="js/config.js?v=64"></script>
+  <script src="js/study-data.js?v=64"></script>
+  <script src="js/app.js?v=64"></script>
+  <script src="js/sandbox.js?v=64"></script>
+  <script src="js/home.js?v=64"></script>
+  <script src="js/space.js?v=64"></script>
 </body>
 </html>

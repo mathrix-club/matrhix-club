@@ -13,23 +13,20 @@ var SITE_TAGLINE = 'Pro *Learning* Experience';
 
 window.MATHRIX_CONFIG = {
   club: {
-    name: SITE_BRAND_NAME,
-    email: 'mathrix.club@example.com' // REPLACE: public club inbox (only used if form.method is 'email')
+    name: SITE_BRAND_NAME
   },
 
   /*
    * "Write to the club" form delivery. Pick one with `method`:
    *  - 'whatsapp' (default): opens WhatsApp with the message written out, addressed to `whatsappTo`.
    *    The visitor presses send. Digits only, with country code and no "+".
-   *  - 'email': opens the visitor's email app addressed to `recipient`.
    *  - If `endpoint` is set (for example 'https://formspree.io/f/xxxxxxx') the form posts JSON there instead
-   *    and neither of the above is used.
+   *    and WhatsApp is not used.
    */
   form: {
     method: 'whatsapp',
     whatsappTo: '201515137637', // Mohamed Adham, Head President. Change to whoever should receive messages.
-    endpoint: '',
-    recipient: 'mathrix.club@example.com' // REPLACE if you switch method to 'email'
+    endpoint: ''
   },
 
   /* "Join the club" application form (Google Forms). Every Join button opens it. */
@@ -122,6 +119,12 @@ window.MATHRIX_CONFIG = {
    * its own id, name and subjects, add its topics to study-data.js with `subject` set to one
    * of those subject ids, and add a matching subject button in index.html (data-subject).
    */
+  /* The club story on the Team page, oldest first. An entry with no date stays hidden,
+     and the whole section stays hidden until one entry has a date. */
+  story: [
+    { date: '', title: '', text: '' }
+  ],
+
   clubs: [
     { id: 'mathrix', name: SITE_BRAND_NAME, subjects: [{ id: 'math', label: 'Math' }, { id: 'mechanics', label: 'Mechanics' }] }
   ],

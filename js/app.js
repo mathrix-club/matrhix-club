@@ -512,9 +512,25 @@
     wbTabpanel.scrollTop = 0;
   }
 
+  // the last topic opened, kept on this device, comes back as a Continue button
+  var LAST_KEY = 'mathrix-last-topic', contEl = $('#continue');
+  function renderContinue() {
+    var k = null;
+    try { k = localStorage.getItem(LAST_KEY); } catch (e) { /* no storage: no button */ }
+    var t = k && findTopic(k);
+    contEl.hidden = !t;
+    if (!t) return;
+    contEl.setAttribute('data-key', k);
+    $('b', contEl).textContent = t.topic;
+    $('small', contEl).textContent = 'Grade ' + t.grade + ', ' + SUBJECT_LABEL[t.subject];
+  }
+  contEl.addEventListener('click', function () { openWorkbench(findTopic(contEl.getAttribute('data-key')), contEl); });
+
   function openWorkbench(t, opener) {
     if (!t) return;
     clearTimeout(wbTimer);
+    try { localStorage.setItem(LAST_KEY, topicKey(t)); } catch (e) { /* lasts for this visit */ }
+    renderContinue();
     wbTopic = t;
     wbOpener = opener || null;
     var n = t.items.length;
@@ -589,6 +605,16 @@
 
   wb.addEventListener('click', function (e) {
     if (e.target.closest('[data-wb-close]')) closeWorkbench();
+    // Play loads YouTube's privacy-enhanced player in place; nothing from YouTube loads before the press
+    var play = e.target.closest('.wb-play'), id = play && (play.href.match(/[?&]list=([\w-]+)/) || [])[1];
+    if (!id || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/videoseries?list=' + id + '&autoplay=1';
+    f.title = $('.wb-play-t', play).textContent + ' playlist';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
+    $('.wb-stage', wb).replaceChildren(f);
+    f.focus();
   });
   wbTabs.forEach(function (b, i) {
     b.addEventListener('click', function () { if (!b.disabled) setWbTab(b.getAttribute('data-kind'), false); });
@@ -686,6 +712,13 @@
       '</article>';
     }).join('');
   }
+
+  /* ---------- Club story: shown only once config.js holds real dates ---------- */
+  var story = (CFG.story || []).filter(function (x) { return x.date; });
+  $('#story').hidden = !story.length;
+  $('#story-list').innerHTML = story.map(function (x) {
+    return '<li><p class="story-date">' + esc(x.date) + '</p><h3 class="font-display">' + esc(x.title) + '</h3>' + (x.text ? '<p>' + esc(x.text) + '</p>' : '') + '</li>';
+  }).join('');
 
   /* ---------- YouTube stats ---------- */
   var YT = CFG.youtube;
@@ -790,8 +823,6 @@
   var consentText = $('#consent-text');
   if (consentText && CFG.form.endpoint) {
     consentText.textContent = 'I agree that pressing Send passes my name, grade, email and message to the club, which uses my email only to reply.';
-  } else if (consentText && CFG.form.method === 'email') {
-    consentText.textContent = 'I understand that pressing Send opens my email app with my name, grade, email and message written out for the club, and that it is only sent when I send it there.';
   }
 
   function setError(field, msg) {
@@ -847,21 +878,11 @@
         form.reset();
         showStatus('ok', 'Message sent. A club member will reply by email.');
       }).catch(function () {
-        showStatus('error', 'The message did not send. Check your connection and try again, or email ' + CFG.club.email + '.');
+        showStatus('error', 'The message did not send. Check your connection and try again, or message the club on WhatsApp.');
       }).finally(function () {
         submitBtn.disabled = false;
         submitBtn.textContent = 'Send message';
       });
-      return;
-    }
-
-    var subject = payload.topic + ' (' + payload.grade + ')';
-
-    if (CFG.form.method === 'email') {
-      var body = payload.message + '\n\n' + payload.name + '\n' + payload.grade + '\n' + payload.email;
-      window.location.href = 'mailto:' + encodeURIComponent(CFG.form.recipient).replace('%40', '@') +
-        '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      showStatus('ok', 'Your email app should open with this message ready to send. If it does not, write to ' + CFG.form.recipient + '.');
       return;
     }
 
@@ -886,6 +907,7 @@
   renderTeam();
   renderContact();
   syncStudyUI();
+  renderContinue();
   /* ---------- click feedback: buttons, tabs and nav links wobble like liquid and a ripple spreads from the pointer ---------- */
   var PRESSABLE = '.interactive-hover-btn, .btn, .nav-link, .nav-join, .tab, .seg-btn, .pl-btn, .theme-opt, .wb-tab, .wb-play, .bento-done, .social';
   if (!reduceMotion && Element.prototype.animate) {
