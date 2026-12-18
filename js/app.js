@@ -181,14 +181,19 @@
   /* ---------- Main nav: sliding indicator in the pill dock ---------- */
   var dockEl = $('.dock');
   var dockInd = $('.dock-indicator');
-  function moveDock() {
+  var dockAt = null;
+  function moveDock(e) {
     if (!dockEl || !dockInd) return;
-    var a = $('.nav-link[aria-current="page"]', dockEl);
-    if (!a || !a.offsetWidth) { dockInd.style.opacity = '0'; return; }
+    // the bubble follows the pointer over the links and returns to the current page
+    var a = e && e.type === 'pointerover' ? e.target.closest('.nav-link') : $('.nav-link[aria-current="page"]', dockEl);
+    if (!a || !a.offsetWidth) { if (!e || e.type !== 'pointerover') dockInd.style.opacity = '0'; return; }
     dockInd.style.opacity = '1';
     dockInd.style.width = a.offsetWidth + 'px';
     dockInd.style.transform = 'translateX(' + a.offsetLeft + 'px)';
+    if (dockAt && dockAt !== a && !reduceMotion) { dockInd.classList.remove('go'); void dockInd.offsetWidth; dockInd.classList.add('go'); }
+    dockAt = a;
   }
+  if (dockEl) { dockEl.addEventListener('pointerover', moveDock); dockEl.addEventListener('pointerleave', function () { moveDock(); }); }
   window.addEventListener('resize', moveDock);
   window.addEventListener('load', moveDock);
   if (document.fonts) {
