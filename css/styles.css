@@ -271,7 +271,6 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 @media (max-width: 1099px) {
   .brand::after { display: none; }
 }
-.foot-logo { filter: var(--logo-filter); mix-blend-mode: normal; }
 .dock .nav-link { font-family: var(--sans); text-transform: none; }
 .header-actions { display: flex; align-items: center; }
 .theme-switch { position: relative; display: inline-grid; }
@@ -362,11 +361,11 @@ html[data-theme] .interactive-hover-btn:focus-visible { background: var(--text);
 .site-header { background: rgb(var(--bg-rgb)); border-block-end: 1px solid var(--hairline); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .site-header::before { display: none; }
 .dock { border: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-.brand-mark { width: 1.9rem; height: 1.9rem; fill: none; stroke-width: 3; stroke-linecap: square; stroke-linejoin: miter; }
-.brand-mark .bm-i { stroke: var(--text); }
-.brand-mark .bm-a { fill: var(--text); stroke: none; }
-.brand-mark .bm-x { stroke: var(--terracotta, #c85a32); stroke-dasharray: 4 3.5; stroke-linecap: butt; }
-.brand-mark .bm-y { stroke: var(--sage, #4a7c59); }
+.brand-mark { width: 2rem; height: 2rem; flex: none; }
+.brand-mark .bm-m { fill: var(--text); }
+.brand-mark .bm-o { fill: none; stroke: var(--signal, #3b5bfd); stroke-width: 2.5; }
+.brand-mark .bm-d { fill: var(--signal, #3b5bfd); }
+.foot-logo { width: 1.75rem; height: 1.75rem; }
 .field-check a, .privacy a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 
 .section-block { padding-block: clamp(4rem, 8vw, 7rem); }

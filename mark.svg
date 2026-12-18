@@ -1,16 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <style>
-    .i { stroke: #141413; } .x { stroke: #C85A32; } .y { stroke: #4A7C59; } .a { fill: #141413; stroke: none; }
-    @media (prefers-color-scheme: dark) { .i { stroke: #F5F4F0; } .a { fill: #F5F4F0; } }
+    .m { fill: #0E1116; } .o { fill: none; stroke: #3B5BFD; stroke-width: 2.5; } .d { fill: #3B5BFD; }
+    @media (prefers-color-scheme: dark) { .m { fill: #F2F0EA; } .o { stroke: #8EA2FF; } .d { fill: #8EA2FF; } }
   </style>
-  <!-- left half of the M: a stem and the arm falling to the origin (24,28) -->
-  <path class="i" d="M6 40V10l18 18"/>
-  <!-- F: the resultant, rising from the origin at 45 degrees to the arrow tip (42,10) -->
-  <path class="i" d="M24 28l12.3-12.3"/>
-  <path class="a" d="M42 10l-3.2 8.1-4.9-4.9z"/>
-  <!-- Fx: the component along the ground, dashed -->
-  <path class="x" d="M24 28h18" stroke-dasharray="4 3.5" stroke-linecap="butt"/>
-  <!-- Fy: the component that is also the right stem; the stem continues below -->
-  <path class="y" d="M42 28V10"/>
-  <path class="i" d="M42 40V28"/>
+  <!-- Orbit M: a solid M with a tilted orbit ring. The back half of the ring is drawn first, then the M, then the front half and the mass. -->
+  <g transform="rotate(-18 32 32)"><path class="o" d="M3 32a29 10 0 0 1 58 0"/></g>
+  <path class="m" d="M14 50V14h8l10 16 10-16h8v36h-8V30l-10 14-10-14v20z"/>
+  <g transform="rotate(-18 32 32)"><path class="o" d="M3 32a29 10 0 0 0 58 0"/><circle class="d" cx="46.5" cy="40.7" r="4.2"/></g>
 </svg>
