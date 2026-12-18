@@ -911,3 +911,12 @@ html[data-theme] .interactive-hover-btn:focus-visible { background: var(--text);
 .sbx-quiz:not([hidden]) { display: grid; justify-items: start; gap: 0.8rem; margin-block-start: 0.4rem; }
 .sbx-quiz .seg-btn { white-space: nowrap; }
 .sbx-quiz .sbx-status { color: var(--text); }
+.header-actions .cmdk-btn { display: inline-flex; }
+.cmdk { inline-size: min(36rem, calc(100vw - 2rem)); margin: 12vh auto auto; padding: 0; border: 1px solid var(--line-strong); background: rgb(var(--bg-rgb)); color: var(--text); }
+.cmdk::backdrop { background: rgb(0 0 0 / 0.5); }
+.cmdk input { inline-size: 100%; padding: 1rem; border: 0; border-block-end: 1px solid var(--line-strong); background: none; color: inherit; font: inherit; }
+#cmdk-list { max-block-size: 50vh; overflow-y: auto; }
+.cmdk li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.7rem 1rem; cursor: pointer; }
+.cmdk li[aria-selected="true"] { background: var(--surface-2); }
+.cmdk small, .cmdk-hint { font-family: var(--mono); font-size: 11px; color: var(--text-2); white-space: nowrap; }
+.cmdk-hint { padding: 0.6rem 1rem; border-block-start: 1px solid var(--hairline); }

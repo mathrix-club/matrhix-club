@@ -869,6 +869,68 @@
     }, { passive: true });
   }
 
+  /* ---------- search palette: / or Ctrl+K, or the search button in the header ---------- */
+  var cmdk = $('#cmdk'), cmdkQ = $('#cmdk-q'), cmdkList = $('#cmdk-list'), cmdkItems = [], cmdkHits = [], cmdkAt = 0;
+  var PAGE_NAMES = { home: 'Home', study: 'Study Hub', team: 'Team and leadership', contact: 'Contact and socials', privacy: 'Privacy' };
+  function cmdkIndex() {
+    var items = VIEWS.map(function (v) { return { label: PAGE_NAMES[v], meta: 'Page', href: '#/' + v }; });
+    ['10', '11'].forEach(function (g) {
+      topicsForGrade(g).forEach(function (t) {
+        var href = '#/study?grade=' + g + '&subject=all&topic=' + encodeURIComponent(t.topic);
+        items.push({ label: t.topic, meta: 'Grade ' + g + ' topic', href: href });
+        t.items.forEach(function (d) { items.push({ label: d.title, meta: 'Grade ' + g + ', ' + t.topic, href: href, words: d.summary }); });
+      });
+    });
+    (CFG.playlists || []).forEach(function (p) { items.push({ label: p.title, meta: 'YouTube playlist', href: p.url, ext: true }); });
+    return items;
+  }
+  function cmdkRender() {
+    var words = cmdkQ.value.toLowerCase().split(/\s+/).filter(Boolean);
+    cmdkHits = cmdkItems.filter(function (it) {
+      var hay = (it.label + ' ' + it.meta + ' ' + (it.words || '')).toLowerCase();
+      return words.length ? words.every(function (w) { return hay.indexOf(w) >= 0; }) : it.meta !== 'YouTube playlist' && !it.words;
+    }).slice(0, 8);
+    cmdkList.innerHTML = cmdkHits.length ? cmdkHits.map(function (it, i) {
+      return '<li role="option" id="cmdk-' + i + '" aria-selected="false"><span>' + esc(it.label) + '</span><small>' + esc(it.meta) + '</small></li>';
+    }).join('') : '<li role="option" aria-disabled="true"><span>No match. Try another word.</span></li>';
+    cmdkMove(0);
+  }
+  function cmdkMove(i) {
+    if (!cmdkHits.length) { cmdkQ.removeAttribute('aria-activedescendant'); return; }
+    cmdkAt = (i + cmdkHits.length) % cmdkHits.length;
+    $$('[role="option"]', cmdkList).forEach(function (li, j) { li.setAttribute('aria-selected', String(j === cmdkAt)); });
+    cmdkQ.setAttribute('aria-activedescendant', 'cmdk-' + cmdkAt);
+    $('#cmdk-' + cmdkAt).scrollIntoView({ block: 'nearest' });
+  }
+  function cmdkGo(it) {
+    cmdk.close();
+    if (it.ext) window.open(it.href, '_blank', 'noopener');
+    else if (location.hash === it.href) route();
+    else location.hash = it.href;
+  }
+  function cmdkOpen() {
+    if (cmdk.open) return;
+    closeWorkbench(false); closeMenu();
+    if (!cmdkItems.length) cmdkItems = cmdkIndex();
+    cmdkQ.value = ''; cmdk.showModal(); cmdkRender(); cmdkQ.focus();
+  }
+  $('#cmdk-open').addEventListener('click', cmdkOpen);
+  cmdkQ.addEventListener('input', cmdkRender);
+  cmdkQ.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); cmdkMove(cmdkAt + (e.key === 'ArrowDown' ? 1 : -1)); }
+    else if (e.key === 'Enter' && cmdkHits[cmdkAt]) { e.preventDefault(); cmdkGo(cmdkHits[cmdkAt]); }
+    else if (e.key === 'Escape') { e.preventDefault(); cmdk.close(); }   // a search box would only clear itself
+  });
+  cmdkList.addEventListener('click', function (e) {
+    var li = e.target.closest('[id^="cmdk-"]');
+    if (li) cmdkGo(cmdkHits[+li.id.slice(5)]);
+  });
+  cmdk.addEventListener('click', function (e) { if (e.target === cmdk) cmdk.close(); });   // backdrop click closes
+  document.addEventListener('keydown', function (e) {
+    var t = e.target, typing = /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable;
+    if ((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); cmdkOpen(); }
+  });
+
   window.addEventListener('hashchange', route);
   route();
 
