@@ -25,9 +25,16 @@
     a { display: inline-block; padding: 0.7rem 1.2rem; border: 1px solid var(--text); color: var(--text); text-decoration: none; font-weight: 600; }
     a:hover { background: var(--text); color: var(--bg); }
     a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+    /* A torch follows the pointer and finds the 404 in the dark (after "Not Found Spotlight" by Mark Yo, MIT) */
+    body { position: relative; overflow: hidden; background: #0e1116; color: #f2f0ea; --text: #f2f0ea; --text-2: #d2d0ca; --bg: #0e1116; color-scheme: dark; }
+    .big { position: fixed; inset: 0; z-index: 0; display: grid; place-items: center; margin: 0; font-size: clamp(9rem, 38vw, 26rem); font-weight: 800; letter-spacing: -0.06em; line-height: 1; color: #8ea2ff; pointer-events: none; user-select: none; opacity: 0.35;
+      -webkit-mask: radial-gradient(14rem circle at var(--x, 50%) var(--y, 45%), #000 20%, transparent 70%); mask: radial-gradient(14rem circle at var(--x, 50%) var(--y, 45%), #000 20%, transparent 70%); }
+    main { position: relative; z-index: 1; }
+    @media (prefers-reduced-motion: reduce) { .big { -webkit-mask: none; mask: none; opacity: 0.12; } }
   </style>
 </head>
 <body>
+  <p class="big" aria-hidden="true">404</p>
   <main>
     <p class="code">Error 404</p>
     <h1>This page is not here.</h1>
@@ -40,6 +47,13 @@
       var first = location.pathname.split('/')[1];
       if (first) document.getElementById('home').setAttribute('href', '/' + first + '/');
     }
+    /* the torch follows a mouse or finger; with neither, it wanders slowly */
+    (function () {
+      var r = document.documentElement, big = document.querySelector('.big'), used = false, a = 0;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      addEventListener('pointermove', function (e) { used = true; big.style.setProperty('--x', e.clientX + 'px'); big.style.setProperty('--y', e.clientY + 'px'); });
+      (function wander() { if (!used) { a += 0.012; big.style.setProperty('--x', (50 + 28 * Math.cos(a)) + '%'); big.style.setProperty('--y', (45 + 20 * Math.sin(a * 1.4)) + '%'); requestAnimationFrame(wander); } })();
+    })();
   </script>
 </body>
 </html>

@@ -37,6 +37,8 @@ const kb = f => fs.statSync(path.join(root, f)).size / 1024;
 check(kb('css/styles.css') < 80, `css/styles.css is ${kb('css/styles.css').toFixed(1)} KB (budget 80 KB)`);
 check(kb('js/home.js') < 15, `js/home.js (hero) is ${kb('js/home.js').toFixed(1)} KB (budget 15 KB)`);
 check(kb('css/home.css') < 6, `css/home.css is ${kb('css/home.css').toFixed(1)} KB (budget 6 KB)`);
+check(kb('css/features.css') < 6, `css/features.css is ${kb('css/features.css').toFixed(1)} KB (budget 6 KB)`);
+check(kb('js/features.js') < 8, `js/features.js is ${kb('js/features.js').toFixed(1)} KB (budget 8 KB)`);
 check(kb('js/space.js') < 12, `js/space.js is ${kb('js/space.js').toFixed(1)} KB (budget 12 KB)`);
 
 // 4. sandbox physics self-checks (the pure functions between the two markers in js/sandbox.js)

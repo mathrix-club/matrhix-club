@@ -26,15 +26,16 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" type="image/svg+xml" href="mark.svg?v=64">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=64">
-  <link rel="manifest" href="manifest.webmanifest?v=64">
+  <link rel="icon" type="image/svg+xml" href="mark.svg?v=65">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=65">
+  <link rel="manifest" href="manifest.webmanifest?v=65">
 
   <link rel="preload" href="fonts/CabinetGrotesk-Extrabold.otf" as="font" type="font/otf" crossorigin>
-  <link rel="stylesheet" href="fonts/fonts.css?v=64">
+  <link rel="stylesheet" href="fonts/fonts.css?v=65">
 
-  <link rel="stylesheet" href="css/styles.css?v=64">
-  <link rel="stylesheet" href="css/home.css?v=64">
+  <link rel="stylesheet" href="css/styles.css?v=65">
+  <link rel="stylesheet" href="css/home.css?v=65">
+  <link rel="stylesheet" href="css/features.css?v=65">
 </head>
 <body class="font-body antialiased">
 
@@ -66,6 +67,7 @@
       <symbol id="i-focus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12v.01"/></symbol>
       <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5z"/></symbol>
       <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+      <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8"/></filter>
       <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z"/></symbol>
       <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></symbol>
       <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 3c1 3.2 4.5 4.9 4.5 9.2A4.5 4.5 0 0 1 12 17a4.5 4.5 0 0 1-4.5-4.8c0-1.5.6-2.6 1.5-3.6.2 1.1.8 1.8 1.6 2.1C10.4 8 10.9 5.3 12 3z"/><path d="M12 21v-.01"/></symbol>
@@ -151,7 +153,7 @@
             })(document.getElementById('home-title'));
           </script>
           <div class="hp-copy">
-          <p class="hp-body">Concept notes, worked examples and practice worksheets for algebra, geometry, calculus basics, kinematics, statics and dynamics. Every topic has a folder you can open in one tap.</p>
+          <p class="hp-body">Concept notes, worked examples and practice worksheets for algebra, geometry, calculus basics, kinematics, statics and dynamics. Every topic has <mark class="mk">a folder you can open in one tap</mark>.</p>
           <div class="hp-actions">
             <a href="#/study" class="interactive-hover-btn interactive-hover-btn--solid">Open the Study Hub</a>
             <a href="#" class="interactive-hover-btn interactive-hover-btn--ghost" data-join target="_blank" rel="noopener noreferrer">Join the club<span class="sr-only"> (opens a form in a new tab)</span></a>
@@ -223,7 +225,7 @@
                   <li>Every topic has a folder you can open in one tap.</li>
                   <li>Videos for each grade that make the learning outcomes simpler.</li>
                 </ol>
-                <p class="mf-punch">Run by students, for Grade 10 and Grade 11.</p>
+                <p class="mf-punch"><mark class="mk">Run by students</mark>, for Grade 10 and Grade 11.</p>
               </div>
               <div class="mt-8 flex flex-wrap gap-3">
                 <a href="#/study" class="interactive-hover-btn">Explore the Study Hub</a>
@@ -264,7 +266,7 @@
         <header class="page-head">
           <p class="page-kicker">The collection</p>
           <h1 id="study-title" class="page-title font-display" tabindex="-1">Study Hub</h1>
-          <p class="page-lead">Every topic for Grade 10 and Grade 11 is a folder. Open one to get its playlist, key formulas, notes and worksheets side by side.</p>
+          <p class="page-lead">Every topic for Grade 10 and Grade 11 is a folder. Open one to get its <mark class="mk">playlist, key formulas, notes and worksheets</mark> side by side.</p>
         </header>
         <button type="button" class="continue glass" id="continue" aria-haspopup="dialog" hidden><span class="continue-k">Continue where you left off</span><b class="font-display"></b><small></small></button>
       </div>
@@ -292,7 +294,7 @@
       </div>
 
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="hub-bento">
+        <div class="hub-bento" id="sec-figures">
         <figure class="sbx-fig hb-plane">
           <figcaption class="sbx-cap"><span>Fig. 1</span> Inclined plane with friction</figcaption>
           <canvas id="plane-canvas" class="sbx-canvas" role="img" aria-label="Block on an inclined plane with its force vectors"></canvas>
@@ -350,7 +352,7 @@
         </div>
 
         <!-- Orbit: four formulas on a ring that turns as you scroll (moved here from the home page) -->
-        <section class="section-block orb" aria-labelledby="orb-title">
+        <section class="section-block orb" id="sec-formulas" aria-labelledby="orb-title">
           <p class="orb-kicker">Math &amp; Mechanics collective</p>
           <h2 id="orb-title" class="section-title font-display">Four formulas to start with</h2>
           <div class="orb-stage">
@@ -367,6 +369,11 @@
           </div>
         </section>
       </div>
+      <nav class="spy" id="spy" aria-label="Jump to a part of the Study Hub">
+        <button type="button" data-spy="sec-figures">Figures</button>
+        <button type="button" data-spy="study-panel">Outcomes</button>
+        <button type="button" data-spy="sec-formulas">Formulas</button>
+      </nav>
     </section>
 
     <!-- ============ TEAM ============ -->
@@ -635,11 +642,12 @@
 
   <script src="vendor/gsap-3.12.5.min.js"></script>
   <script src="vendor/ScrollTrigger-3.12.5.min.js"></script>
-  <script src="js/config.js?v=64"></script>
-  <script src="js/study-data.js?v=64"></script>
-  <script src="js/app.js?v=64"></script>
-  <script src="js/sandbox.js?v=64"></script>
-  <script src="js/home.js?v=64"></script>
-  <script src="js/space.js?v=64"></script>
+  <script src="js/config.js?v=65"></script>
+  <script src="js/study-data.js?v=65"></script>
+  <script src="js/app.js?v=65"></script>
+  <script src="js/sandbox.js?v=65"></script>
+  <script src="js/home.js?v=65"></script>
+  <script src="js/space.js?v=65"></script>
+  <script src="js/features.js?v=65"></script>
 </body>
 </html>

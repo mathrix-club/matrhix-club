@@ -852,17 +852,6 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
   .dock, [data-theme='black'] .dock { background: var(--surface); }
 }
 .hub-bento, .hp-figure, .orb-card, .lo-row { border-radius: 20px; overflow: hidden; }
-/* Liquid metal buttons (after Liquid Metal Button by johuniq, MIT): a chrome rim that keeps flowing */
-@property --lm { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-@keyframes lm { to { --lm: 360deg; } }
-.interactive-hover-btn, .btn { --lf: linear-gradient(#fdfcf9, #e6e2da); border: 2px solid transparent; color: #0e1116; background: var(--lf) padding-box, conic-gradient(from var(--lm), #fff, #7d838d, #eceef1, #343840, #d9dce1, #8d939c, #fff) border-box; box-shadow: inset 0 1px 0 rgb(255 255 255 / .7), 0 8px 18px -10px rgb(14 17 22 / .45); animation: lm 6s linear infinite paused; transition: transform .5s var(--spring), box-shadow .3s; }
-:is(.interactive-hover-btn, .btn):is(.lm-on, :hover, :focus-visible) { animation-play-state: running; }
-:is(.interactive-hover-btn--solid, .btn-primary) { --lf: linear-gradient(#2e323b, #0b0d11); color: #f2f0ea; box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), 0 8px 18px -8px rgb(14 17 22 / .55); }
-[data-theme='black'] :is(.interactive-hover-btn, .btn) { --lf: linear-gradient(#2a2f39, #12151b); color: #f2f0ea; box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), 0 8px 18px -8px #000; }
-[data-theme='black'] :is(.interactive-hover-btn--solid, .btn-primary) { --lf: linear-gradient(#fdfcf9, #cfd3da); color: #0e1116; }
-@media (hover: hover) and (pointer: fine) {
-  html[data-theme] :is(.interactive-hover-btn, .btn):hover { transform: scale(1.04); animation-duration: 1.6s; }
-}
 .tabbar { display: none; }
 @media (max-width: 767px) {
   .statusbar { display: none; }

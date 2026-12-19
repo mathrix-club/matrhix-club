@@ -613,7 +613,10 @@
     f.src = 'https://www.youtube-nocookie.com/embed/videoseries?list=' + id + '&autoplay=1';
     f.title = $('.wb-play-t', play).textContent + ' playlist';
     f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
-    $('.wb-stage', wb).replaceChildren(f);
+    var load = document.createElement('span');
+    load.className = 'orbit-load'; load.setAttribute('role', 'status'); load.innerHTML = '<span class="sr-only">Loading the playlist</span>';
+    f.addEventListener('load', function () { load.remove(); });
+    $('.wb-stage', wb).replaceChildren(load, f);
     f.focus();
   });
   wbTabs.forEach(function (b, i) {
@@ -989,12 +992,6 @@
     if ((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); cmdkOpen(); }
   });
 
-  // the liquid metal rims flow only while a button is on screen
-  if (!reduceMotion && 'IntersectionObserver' in window) {
-    var lmIO = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('lm-on', e.isIntersecting); }); });
-    var lmScan = function () { $$('.interactive-hover-btn, .btn').forEach(function (b) { if (!b.lmSeen) { b.lmSeen = 1; lmIO.observe(b); } }); };
-    document.addEventListener('mathrix:route', lmScan);
-  }
   window.addEventListener('hashchange', route);
   route();
 
