@@ -5,10 +5,14 @@
 .interactive-hover-btn, .btn { --gc: #e3dfd6; --gt: #0e1116; --h: 2.8rem; isolation: isolate; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; background: none; box-shadow: none; color: var(--gt); padding-inline-end: 3.5rem; }
 .btn { --h: 2.7rem; }
 .btn-sm { --h: 2.35rem; padding-inline-end: 3rem; }
-:is(.interactive-hover-btn--solid, .btn-primary) { --gc: #3b5bfd; --gt: #fff; }
 [data-theme='black'] :is(.interactive-hover-btn, .btn) { --gc: #2a303b; --gt: #f2f0ea; }
-[data-theme='black'] :is(.interactive-hover-btn--solid, .btn-primary) { --gc: #8ea2ff; --gt: #0e1116; }
 .interactive-hover-btn::before, .interactive-hover-btn::after { display: none; }
+/* Main buttons: black, with a mint glow rising from the bottom edge and a thin mint rim; the glow climbs on hover or tap */
+@property --gl { syntax: '<percentage>'; inherits: true; initial-value: 70%; }
+html[data-theme] :is(.interactive-hover-btn--solid, .btn-primary) { --gt: #f2fff9; --gl: 70%; text-shadow: 0 1px 2px rgb(0 0 0 / 0.6); transition: --gl 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.5s var(--spring); }
+:is(.interactive-hover-btn--solid, .btn-primary):is(:hover, :focus-visible, .gy-on) { --gl: 140%; }
+:is(.interactive-hover-btn--solid, .btn-primary) .gy { filter: url(#goo-mint) drop-shadow(0 8px 18px rgb(46 230 160 / 0.3)); }
+:is(.interactive-hover-btn--solid, .btn-primary) .gy i { background: radial-gradient(110% var(--gl) at 50% 100%, #b4ffe0 0%, #48f2ad 14%, #12aa6d 32%, rgb(6 64 40) 52%, #030605 72%) #030605; }
 .gy, .gy-a { position: absolute; pointer-events: none; }
 .gy { inset: 0; z-index: -1; filter: url(#goo); }
 .gy i { position: absolute; inset-block: 0; background: var(--gc); border-radius: 999px; }
