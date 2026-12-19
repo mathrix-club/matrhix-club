@@ -51,7 +51,7 @@
 
   /* ---------- light and dark (Paper and signal) ---------- */
   var THEMES = ['light', 'black'];
-  var THEME_COLOR = { black: '#0e1116', light: '#f5f3ee' };
+  var THEME_COLOR = { black: '#030407', light: '#f6f7f9' };
   var themeEl = $('#theme-switch');
   var themeOpts = $$('.theme-opt', themeEl);
   var themeTimer = 0;

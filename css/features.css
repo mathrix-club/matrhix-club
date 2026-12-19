@@ -2,17 +2,17 @@
 
 /* B2 Gooey drop buttons (after "Gooey CTA Button" by Tatiana, MIT): a round drop with the arrow
    waits beside the pill and melts into it on hover, focus or a tap. js/features.js adds the shapes. */
-.interactive-hover-btn, .btn { --gc: #e3dfd6; --gt: #0e1116; --h: 2.8rem; isolation: isolate; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; background: none; box-shadow: none; color: var(--gt); padding-inline-end: 3.5rem; }
+.interactive-hover-btn, .btn { --gc: #e3e4e6; --gt: #030407; --h: 2.8rem; isolation: isolate; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; background: none; box-shadow: none; color: var(--gt); padding-inline-end: 3.5rem; }
 .btn { --h: 2.7rem; }
 .btn-sm { --h: 2.35rem; padding-inline-end: 3rem; }
-[data-theme='black'] :is(.interactive-hover-btn, .btn) { --gc: #2a303b; --gt: #f2f0ea; }
+[data-theme='black'] :is(.interactive-hover-btn, .btn) { --gc: #272a31; --gt: #f2f4f8; }
 .interactive-hover-btn::before, .interactive-hover-btn::after { display: none; }
-/* Main buttons: black, with a mint glow rising from the bottom edge and a thin mint rim; the glow climbs on hover or tap */
+/* Main buttons: black, with a glow in the theme colour (lime on dark, cobalt on light) rising from the bottom edge and a thin rim; the glow climbs on hover or tap */
 @property --gl { syntax: '<percentage>'; inherits: true; initial-value: 70%; }
 html[data-theme] :is(.interactive-hover-btn--solid, .btn-primary) { --gt: #f2fff9; --gl: 70%; text-shadow: 0 1px 2px rgb(0 0 0 / 0.6); transition: --gl 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.5s var(--spring); }
 :is(.interactive-hover-btn--solid, .btn-primary):is(:hover, :focus-visible, .gy-on) { --gl: 140%; }
-:is(.interactive-hover-btn--solid, .btn-primary) .gy { filter: url(#goo-mint) drop-shadow(0 8px 18px rgb(46 230 160 / 0.3)); }
-:is(.interactive-hover-btn--solid, .btn-primary) .gy i { background: radial-gradient(110% var(--gl) at 50% 100%, #b4ffe0 0%, #48f2ad 14%, #12aa6d 32%, rgb(6 64 40) 52%, #030605 72%) #030605; }
+:is(.interactive-hover-btn--solid, .btn-primary) .gy { filter: url(#goo-mint) drop-shadow(0 8px 18px rgb(var(--ac-rgb) / 0.3)); }
+:is(.interactive-hover-btn--solid, .btn-primary) .gy i { background: radial-gradient(110% var(--gl) at 50% 100%, var(--g1) 0%, var(--g2) 14%, var(--g3) 32%, var(--g4) 52%, #030407 72%) #030407; }
 .gy, .gy-a { position: absolute; pointer-events: none; }
 .gy { inset: 0; z-index: -1; filter: url(#goo); }
 .gy i { position: absolute; inset-block: 0; background: var(--gc); border-radius: 999px; }
@@ -26,9 +26,9 @@ html[data-theme] :is(.interactive-hover-btn--solid, .btn-primary) { --gt: #f2fff
 }
 
 /* T2 highlighter */
-.mk { color: inherit; background: linear-gradient(rgb(59 91 253 / 0.24), rgb(59 91 253 / 0.24)) 0 88% / 0 42% no-repeat; transition: background-size 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.mk { color: inherit; background: linear-gradient(rgb(var(--ac-rgb) / 0.24), rgb(var(--ac-rgb) / 0.24)) 0 88% / 0 42% no-repeat; transition: background-size 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .mk.in { background-size: 100% 42%; }
-[data-theme='black'] .mk { background-image: linear-gradient(rgb(142 162 255 / 0.3), rgb(142 162 255 / 0.3)); }
+[data-theme='black'] .mk { background-image: linear-gradient(rgb(var(--ac-rgb) / 0.3), rgb(var(--ac-rgb) / 0.3)); }
 
 /* S3 Study Hub finder: a small pill on the right on computers, above the tab bar on phones */
 .spy { position: fixed; z-index: 45; inset-inline-end: 1rem; inset-block-start: 50%; display: grid; gap: 2px; padding: 4px; border-radius: 18px; border: 1px solid var(--hairline); background: rgb(var(--bg-rgb) / 0.88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 10px 30px -14px rgb(14 17 22 / 0.4); opacity: 0; pointer-events: none; transform: translate(0.5rem, -50%); transition: opacity 0.3s, transform 0.4s var(--studio-ease); }
@@ -61,18 +61,19 @@ html[data-theme] :is(.interactive-hover-btn--solid, .btn-primary) { --gt: #f2fff
 /* phones: the two hero buttons each take a full row, so the late font cannot re-wrap them */
 @media (max-width: 479px) { .hp-actions > .interactive-hover-btn { flex: 1 1 100%; } }
 
-/* Pale buttons such as Join: a short mint light runs round the outline and the drop turns mint on hover, focus or a tap */
+/* Pale buttons such as Join: a short light in the theme colour runs round the outline and the drop takes the theme colour on hover, focus or a tap */
 @property --ba { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 @keyframes beam { to { --ba: 360deg; } }
 .gy-beam { position: absolute; z-index: 1; inset-block: 0; inset-inline: 0 calc(var(--h) + 0.3rem); padding: 1.5px; border-radius: 999px; pointer-events: none; opacity: 0; transition: opacity 0.3s;
-  background: conic-gradient(from var(--ba), transparent 0 62%, rgb(63 232 163 / 0.2) 72%, #3fe8a3 86%, #c4ffe6 90%, transparent 94%);
+  background: conic-gradient(from var(--ba), transparent 0 62%, rgb(var(--ac-rgb) / 0.2) 72%, var(--beam) 86%, var(--g1) 90%, transparent 94%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: beam 1.8s linear infinite paused; }
 :is(.interactive-hover-btn, .btn):is(:hover, :focus-visible, .gy-on) .gy-beam { opacity: 1; animation-play-state: running; }
 :is(.interactive-hover-btn, .btn):not(.interactive-hover-btn--solid, .btn-primary) .gy i:last-child { transition: transform 0.7s cubic-bezier(0.5, 1.6, 0.4, 1), background-color 0.4s; }
-:is(.interactive-hover-btn, .btn):not(.interactive-hover-btn--solid, .btn-primary):is(:hover, :focus-visible, .gy-on) .gy i:last-child { background: #3fe8a3; }
-:is(.interactive-hover-btn, .btn):not(.interactive-hover-btn--solid, .btn-primary):is(:hover, :focus-visible, .gy-on) .gy-a { color: #04130c; transition: transform 0.7s cubic-bezier(0.5, 1.6, 0.4, 1), color 0.4s; }
+:is(.interactive-hover-btn, .btn):not(.interactive-hover-btn--solid, .btn-primary):is(:hover, :focus-visible, .gy-on) .gy i:last-child { background: var(--beam); }
+:is(.interactive-hover-btn, .btn):not(.interactive-hover-btn--solid, .btn-primary):is(:hover, :focus-visible, .gy-on) .gy-a { color: var(--drop-ink); transition: transform 0.7s cubic-bezier(0.5, 1.6, 0.4, 1), color 0.4s; }
 
-/* Small text links: a mint line draws in under the words */
-html[data-theme] :is(.hero-link, .pl-all) { text-decoration: none; padding-block-end: 0.15rem; background: linear-gradient(#3fe8a3, #3fe8a3) 0 100% / 0 2px no-repeat, linear-gradient(rgb(var(--fg-rgb) / 0.25), rgb(var(--fg-rgb) / 0.25)) 0 100% / 100% 1px no-repeat; transition: background-size 0.45s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s; }
+/* Small text links: a line in the theme colour draws in under the words */
+html[data-theme] :is(.hero-link, .pl-all) { text-decoration: none; padding-block-end: 0.15rem; background: linear-gradient(var(--beam), var(--beam)) 0 100% / 0 2px no-repeat, linear-gradient(rgb(var(--fg-rgb) / 0.25), rgb(var(--fg-rgb) / 0.25)) 0 100% / 100% 1px no-repeat; transition: background-size 0.45s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s; }
 html[data-theme] .hero-link { min-block-size: 2.75rem; padding: 0; margin-inline-start: 0.5rem; background-position: 0 calc(100% - 0.55rem), 0 calc(100% - 0.55rem); }
 html[data-theme] :is(.hero-link, .pl-all):is(:hover, :focus-visible, .gy-on) { color: var(--text); background-size: 100% 2px, 100% 1px; }
+#goo-mint feFlood { flood-color: var(--g1); }
