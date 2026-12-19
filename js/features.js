@@ -13,6 +13,8 @@
       a.className = 'gy-a'; a.setAttribute('aria-hidden', 'true');
       a.textContent = b.target === '_blank' ? '\u2197' : '\u2192';
       b.insertBefore(g, b.firstChild); b.appendChild(a);
+      // pale buttons also get the mint light that runs round the outline (after "Gooey CTA" plus a border beam)
+      if (!b.matches('.interactive-hover-btn--solid, .btn-primary')) { var r = document.createElement('span'); r.className = 'gy-beam'; r.setAttribute('aria-hidden', 'true'); b.insertBefore(r, g.nextSibling); }
     });
   }
   gooify(document.body);
@@ -22,7 +24,7 @@
   }).observe(document.body, { childList: true, subtree: true });
   // phones: a tap melts the drop in for a moment
   document.addEventListener('pointerdown', function (e) {
-    var b = e.pointerType !== 'mouse' && e.target.closest && e.target.closest('.interactive-hover-btn, .btn');
+    var b = e.pointerType !== 'mouse' && e.target.closest && e.target.closest('.interactive-hover-btn, .btn, .hero-link, .pl-all');
     if (!b) return;
     b.classList.add('gy-on'); clearTimeout(b._gy); b._gy = setTimeout(function () { b.classList.remove('gy-on'); }, 900);
   }, { passive: true });
