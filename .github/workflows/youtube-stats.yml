@@ -1,11 +1,11 @@
 name: Refresh YouTube stats
 
-# Every 6 hours (and on demand from the Actions tab) the channel's subscriber and view counts are
+# Every 15 minutes (GitHub often starts scheduled runs late), and on demand from the Actions tab, the channel's subscriber and view counts are
 # fetched and saved to data/youtube-stats.json, which the site reads. The API key lives only in the
 # repository secret YT_API_KEY, so it never ships to visitors and works from any site address.
 on:
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
 
 permissions:

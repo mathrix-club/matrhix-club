@@ -745,11 +745,11 @@
       d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + '.';
   }
 
-  function animateCount(el, to) {
+  function animateCount(el, to, start) {
     cancelAnimationFrame(el._raf);
     if (typeof to !== 'number') { el.textContent = ytLabel(to); return; }
     if (reduceMotion || to < 1) { el.textContent = ytLabel(to); return; }
-    var from = 0, ms = 1600, t0 = performance.now();
+    var from = start || 0, ms = 1600, t0 = performance.now();
     (function step(now) {
       var p = Math.min(1, (now - t0) / ms);
       var eased = 1 - Math.pow(1 - p, 4);
@@ -780,12 +780,18 @@
     }).then(function (j) {
       var views = Number(j.views), subs = j.subscribers === null ? null : Number(j.subscribers);
       if (!isFinite(views) || (subs !== null && !isFinite(subs))) throw new Error('bad stats file');
+      var old = ytData;
+      var changed = old.subscribers !== subs || old.views !== views;
       ytData = { subscribers: subs, views: views };
       if (typeof j.asOf === 'string') ytAsOf = j.asOf;
       ytLive = true;
       renderYtMeta();
       syncYtFinal();
-      if (ytShown) runCounters();
+      // count on from the number on screen, not from zero
+      if (ytShown && changed) ytCounts.forEach(function (el) {
+        var key = el.getAttribute('data-key');
+        animateCount(el, ytData[key], old[key]);
+      });
     }).catch(function () { /* keep the dated snapshot */ });
   }
 
@@ -800,6 +806,9 @@
     runCounters();
   }
   loadLiveYtStats();
+  // a page left open picks up new numbers by itself
+  setInterval(function () { if (!document.hidden) loadLiveYtStats(); }, 60000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) loadLiveYtStats(); });
 
   /* ---------- Contact form ---------- */
   var form = $('#contact-form');
